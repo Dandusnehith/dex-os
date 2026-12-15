@@ -1,6 +1,7 @@
 # DEX OS development status
 
-**Development ISO assembled; release and installation gates remain open.**
+**Installable development ISO. UEFI boot, graphical installation, installed
+Wayland desktop and monitor launch verified in one VM. Not a 1.0 release.**
 
 ## Milestone 0 — workspace inspection
 
@@ -17,10 +18,8 @@ licenses intact while replacing user-facing product branding.
 
 ## Release gates
 
-Open: desktop profile runtime test, signed base media verification,
-image build, UEFI live boot, graphical installation to an empty VM disk,
-installed reboot, settings persistence, upgrade and recovery, hardware and
-performance measurements, and first-party application suite.
+Open: user-modified settings persistence, upgrade and recovery, hardware and
+performance qualification, branding and first-party application suite.
 
 ## Milestone 1 — native monitor build verified
 
@@ -71,3 +70,15 @@ exercised. Installation was confirmed for `/dev/vda` in the isolated VM.
 Calamares reached its “All done” screen on the blank KVM disk. Evidence:
 `dist/installer-finished.png`. This tests the default English/US installation
 path with automatic partitioning and a disposable test account.
+
+## Milestone 8 — installed system boot and application launch
+
+Ejected the ISO. Booted `/dev/vda2` to Wayland with the original Strata
+wallpaper, top bar and pinned dock. Launched DEX Monitor via KRunner and
+Konsole via the dock. Verified connected Ethernet, PipeWire session and no
+failed system units. See `dist/installed-desktop.png`, `dist/installed-session.png`
+and TEST_RESULTS.md. The tested ISO is `dist/dex-os-development-amd64.iso`.
+
+Next integration target: replace the live chooser, splash, installer artwork
+and upstream desktop shortcuts, then repeat the same VM installation gates
+on the new artifact. Keep this known-working development image identifiable.

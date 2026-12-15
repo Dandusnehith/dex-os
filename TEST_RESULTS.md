@@ -32,3 +32,15 @@
 - Calamares reached Finish and reported a successful installation to the new
   qcow2. No host disks were exposed. Automatic login selected for this test
   account only. OEM, encryption and manual partitioning were not tested.
+- Installed reboot passed with QMP `ide2-cd0: [not inserted]`, root
+  `/dev/vda2`, `XDG_SESSION_TYPE=wayland`, `dex-desktop 0.1.0`. DEX Monitor
+  opened via KRunner, Konsole from the pinned dock. Visible memory sample
+  1.96 GiB used of 3.81 GiB while Welcome Center and Monitor were open
+  (not an idle-memory benchmark).
+- Installed VM: `nmcli device status` reported enp0s2 connected; `wpctl status`
+  reported PipeWire 1.6.2 and WirePlumber clients; `systemctl --failed`
+  reported no failed system units. This does not test physical audio or Wi-Fi.
+- Single installed KVM boot (4 vCPUs, 4096 MiB, qcow2 on WSL2 ext4):
+  systemd-analyze reported 3.090 s kernel + 12.226 s userspace = 15.317 s;
+  graphical.target after 12.224 s of userspace. No firmware time or
+  compositor frame-time measurement included.
