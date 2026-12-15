@@ -29,3 +29,6 @@
   Read-only loop mount of the DEX image passed `md5sum --quiet -c md5sum.txt`.
 - Calamares summary (`dist/installer-summary.png`): 40 GiB blank `/dev/vda`,
   GPT, 300 MiB FAT32 EFI, ext4 root. The installer reached filesystem unpack.
+- Calamares reached Finish and reported a successful installation to the new
+  qcow2. No host disks were exposed. Automatic login selected for this test
+  account only. OEM, encryption and manual partitioning were not tested.

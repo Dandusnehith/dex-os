@@ -65,3 +65,9 @@ The Windows-accessible copy in `dist/` was independently hashed with
 PowerShell `Get-FileHash` and matches the builder. The VM reached Calamares;
 language, keyboard, blank disk, partition layout and account pages were
 exercised. Installation was confirmed for `/dev/vda` in the isolated VM.
+
+## Milestone 7 — graphical installation completed
+
+Calamares reached its “All done” screen on the blank KVM disk. Evidence:
+`dist/installer-finished.png`. This tests the default English/US installation
+path with automatic partitioning and a disposable test account.

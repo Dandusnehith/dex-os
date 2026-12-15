@@ -27,6 +27,7 @@ if __name__ == "__main__":
     commands = parser.add_mutually_exclusive_group(required=True)
     commands.add_argument("command", nargs="?", help="e.g. 'info status' or 'sendkey ret'")
     commands.add_argument("--click", nargs=4, type=int, metavar=("X", "Y", "WIDTH", "HEIGHT"))
+    commands.add_argument("--type", help="Type a diagnostic command using the US keymap; Enter is separate")
     args = parser.parse_args()
     with socket.socket(socket.AF_UNIX) as client:
         client.settimeout(15)
@@ -35,7 +36,22 @@ if __name__ == "__main__":
             if "QMP" not in json.loads(stream.readline()):
                 raise RuntimeError("Unexpected monitor greeting")
             request(stream, "qmp_capabilities")
-            if args.click:
+            if args.type is not None:
+                keys = {" ": "spc", "-": "minus", "/": "slash", ".": "dot",
+                        ";": "semicolon", "_": "shift-minus", ":": "shift-semicolon",
+                        "=": "equal", "|": "shift-backslash", "$": "shift-4"}
+                for char in args.type:
+                    if char.isascii() and char.isalnum():
+                        key = ("shift-" if char.isupper() else "") + char.lower()
+                    elif char in keys:
+                        key = keys[char]
+                    else:
+                        parser.error(f"Unsupported key: {char!r}")
+                    codes = [{"type": "qcode", "data": code} for code in key.split("-")]
+                    events = [{"type": "key", "data": {"key": code, "down": True}} for code in codes]
+                    events.extend({"type": "key", "data": {"key": code, "down": False}} for code in reversed(codes))
+                    request(stream, "input-send-event", events=events)
+            elif args.click:
                 x, y, width, height = args.click
                 if not (0 <= x < width and 0 <= y < height and min(width, height) >= 2):
                     parser.error("Click coordinates must be inside the captured framebuffer")
