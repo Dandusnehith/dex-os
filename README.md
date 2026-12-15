@@ -1,7 +1,15 @@
 # DEX OS
 
+![GitHub release](https://img.shields.io/github/v/release/Dandusnehith/dex-os?label=Release&style=flat-square)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen?style=flat-square&logo=githubpages)
+![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue?style=flat-square)
+![Build](https://img.shields.io/github/actions/workflow/status/Dandusnehith/dex-os/release.yml?label=ISO%20Build&style=flat-square)
+
 **Premium minimalist Linux desktop operating system**  
 Based on Ubuntu 26.04 LTS • Plasma 6 / Wayland • Qt 6 • Original DEX Design System
+
+**Project Page**: https://dandusnehith.github.io/dex-os/  
+**Releases**: https://github.com/Dandusnehith/dex-os/releases
 
 ---
 
