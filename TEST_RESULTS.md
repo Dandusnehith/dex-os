@@ -22,3 +22,6 @@
 - Image assembly passed. `xorriso -report_el_torito plain` found UEFI image
   at LBA 2550975. ISO SHA-256:
   `75283684e6df5e5b32d8e4b570f1ed4f6b95e128e895abc399ac74bf63503880`.
+- UEFI boot: GRUB menu captured via QMP on an OVMF/q35 VM. Hardware-assisted
+  test: `info kvm` reported enabled; selecting the default entry reached Plymouth.
+  The splash still uses Kubuntu artwork.

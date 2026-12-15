@@ -54,3 +54,9 @@ The selected profile and installer files are present. No VM result yet.
 `dex-os-development-amd64.iso` is 5,230,034,944 bytes. xorriso confirmed
 BIOS and UEFI El Torito entries and a GPT. This build retains the upstream
 volume label. VM verification uses OVMF and a new virtual disk.
+
+## Milestone 6 — UEFI loader verified
+
+QEMU/OVMF reached GRUB 2.14 with “Try or Install DEX OS” selected
+(`dist/boot-screen.png`). The KVM-accelerated run proceeded to the graphical
+boot splash. Installer completion and installed reboot remain open.

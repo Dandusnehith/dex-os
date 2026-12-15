@@ -21,8 +21,14 @@ if [[ $mode != live ]]; then
 fi
 if [[ ! -e "$session/vars.fd" ]]; then cp "$fw/OVMF_VARS_4M.fd" "$session/vars.fd"; fi
 echo "VM state and QMP socket: $session"
+accel=tcg
+cpu=max
+if [[ -r /dev/kvm && -w /dev/kvm ]]; then
+    accel=kvm
+    cpu=host
+fi
 exec qemu-system-x86_64 -name "DEX OS live verification" \
-    -machine q35,accel=kvm:tcg -m 4096 -smp 4 \
+    -machine "q35,accel=$accel" -cpu "$cpu" -m 4096 -smp 4 \
     -drive "if=pflash,format=raw,readonly=on,file=$fw/OVMF_CODE_4M.fd" \
     -drive "if=pflash,format=raw,file=$session/vars.fd" \
     "${extra[@]}" -vga virtio -nic user,model=virtio-net-pci \
