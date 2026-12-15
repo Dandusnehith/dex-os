@@ -1,0 +1,9 @@
+NAME="DEX OS"
+PRETTY_NAME="DEX OS Development"
+ID=dexos
+ID_LIKE="ubuntu debian"
+VERSION="0.2 (Development)"
+VERSION_ID="0.2"
+VERSION_CODENAME=resolute
+UBUNTU_CODENAME=resolute
+LOGO=studio.dsdex.Monitor

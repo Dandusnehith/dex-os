@@ -1,0 +1,21 @@
+---
+componentName: dex
+windowExpanding: fullscreen
+strings:
+    productName: DEX OS
+    shortProductName: DEX OS
+    version: "0.2"
+    shortVersion: "0.2"
+    versionedName: DEX OS Development
+    shortVersionedName: DEX OS 0.2
+    bootloaderEntryName: DEX OS
+images:
+    productLogo: mark.png
+    productIcon: mark.png
+    productWelcome: banner.png
+slideshow: show.qml
+slideshowAPI: 1
+style:
+    SidebarBackground: "#172332"
+    SidebarText: "#dae4f0"
+    SidebarTextCurrent: "#85baff"
