@@ -36,3 +36,9 @@ amd64 media. Do not treat a partial download as an ISO build.
 `dist/dex-desktop_0.1.0_amd64.deb` contains the compiled monitor and shell
 assets. Inspected the package metadata and all installed paths using dpkg-deb;
 both native tests passed again. The package is a desktop component, not an ISO.
+
+## Milestone 3 — base image authenticated
+
+Resumed the interrupted transfer. `gpgv` authenticated the release manifest
+with the Ubuntu CD Image signing key, and `sha256sum -c` passed for the full
+26.04.1 amd64 ISO. DEX image assembly started in the WSL ext4 builder.

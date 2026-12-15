@@ -12,3 +12,6 @@
 - CPack produced a 136,822-byte amd64 Debian package. `dpkg-deb -I` and
   `dpkg-deb -c` verified metadata and content inventory. SHA-256 of this build:
   `02e5781123381355787a781431366bf42e24393377db99f4e63499b3c875521c`.
+- `bash scripts/fetch-media.sh`: resumed transfer, good manifest signature
+  from `843938DF228D22F7B3742BC0D94AA3F0EFE21092`; base image SHA-256
+  `831e4d4bb85098339ba43d3502cd6619b27e76daf37246a084cd68a6413090b8` passed.

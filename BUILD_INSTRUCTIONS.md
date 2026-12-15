@@ -10,7 +10,7 @@ sudo apt-get install g++ cmake make dpkg-dev qt6-base-dev qt6-declarative-dev \
   qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-window \
   qml6-module-qtqml-workerscript qml6-module-qtquick-layouts qml6-module-qtquick-templates \
   librsvg2-bin curl ubuntu-keyring gpgv squashfs-tools xorriso python3 \
-  qemu-system-x86 qemu-system-gui ovmf
+  qemu-system-x86 qemu-system-gui qemu-utils ovmf
 bash scripts/build-desktop.sh
 bash scripts/fetch-media.sh
 sudo bash scripts/remaster.sh "$HOME/dex-build"
@@ -21,6 +21,11 @@ The build leaves staging data in a newly named `remaster.*` directory for
 diagnostics. The VM command attaches the ISO and private firmware variables
 only. It does not exercise installation. Install tests require a **new blank
 virtual disk** attached to a separate VM. Never pass physical drives.
+
+To test installation, set `export DEX_VM_DIR=$(mktemp -d)` and run the VM
+command with the additional argument `install`. It creates a new 40 GiB
+sparse qcow2. After guest shutdown, use `reboot` in place of `install` with
+the same directory to test the installed system without optical media.
 
 ## Recovery
 
