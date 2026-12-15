@@ -1,0 +1,32 @@
+# DEX OS development status
+
+**Pre-release. No verified DEX ISO yet.**
+
+## Milestone 0 — workspace inspection
+
+The Windows workspace started empty. Git, WSL2 (Ubuntu registered), Docker CLI,
+Python and CMake were found on PATH. This does not establish that a Linux VM,
+Docker engine or graphical session works. No physical disk is an installation target.
+
+## Current integration target
+
+Ubuntu 26.04 amd64, Kubuntu live media, Plasma 6 on Wayland, KWin and Qt 6.
+Integrate DEX as a Plasma global theme with an actual shell layout before
+forking any shell implementation. Keep package provenance, signatures and
+licenses intact while replacing user-facing product branding.
+
+## Release gates
+
+Open: desktop profile runtime test, signed base media verification,
+image build, UEFI live boot, graphical installation to an empty VM disk,
+installed reboot, settings persistence, upgrade and recovery, hardware and
+performance measurements, and first-party application suite.
+
+## Milestone 1 — native monitor build verified
+
+Built `dex-monitor` with GCC 15.2 and Qt 6.10.2 on Ubuntu 26.04.1 WSL2.
+CTest passed the memory-accounting and offscreen QML startup tests (2/2).
+The build also rasterized the original 3840×2160 wallpaper. The Plasma
+layout is authored; a real Plasma session is still needed to verify it.
+Builder: `/home/dandu/dex-build`. Next image input: signed Kubuntu 26.04.1
+amd64 media. Do not treat a partial download as an ISO build.

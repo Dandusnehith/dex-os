@@ -1,0 +1,13 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "studio.dsdex.desktop",
+    "Name": "DEX Graphite",
+    "Description": "The graphite desktop by DS_DEX_DEV Studios",
+    "Authors": [{"Name": "Dandusnehith"}],
+    "Version": "0.1.0",
+    "License": "GPL-3.0-or-later",
+    "Category": "Global Themes"
+  },
+  "X-Plasma-APIVersion": "2"
+}

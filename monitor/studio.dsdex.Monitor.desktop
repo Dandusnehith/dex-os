@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DEX Monitor
+Comment=Inspect system memory usage
+Exec=dex-monitor
+Icon=studio.dsdex.Monitor
+Categories=System;Monitor;
+Terminal=false

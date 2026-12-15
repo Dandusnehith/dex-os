@@ -1,0 +1,11 @@
+# Verification log
+
+- Host inspection: Windows; Ubuntu 26.04.1 WSL2, x86_64, ext4 build volume,
+  16 virtual CPUs, `/dev/kvm` present. KVM device access is not yet verified.
+- Upstream media inventory: release lists a 5,072,990,208-byte amd64 ISO and
+  `/casper/filesystem.squashfs`, kernel, initrd, GRUB and loopback configs.
+  HTTP metadata alone does not authenticate or boot the image.
+- Native build: `bash scripts/build-desktop.sh` passed with GCC 15.2 and
+  Qt 6.10.2. Fixed a missing `QList` include found by compilation. CTest:
+  `memory-accounting` passed; `monitor-smoke` loaded QML and exited cleanly
+  using software rendering/offscreen. Total CTest time 0.32 s.
