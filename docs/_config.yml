@@ -1,0 +1,10 @@
+title: DEX OS
+description: Premium minimalist Linux desktop OS — Ubuntu 26.04 LTS, Plasma 6/Wayland, Qt 6, original DEX Design System
+theme: minima
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
+markdown: kramdown
+highlighter: rouge
