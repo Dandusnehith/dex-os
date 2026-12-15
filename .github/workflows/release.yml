@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ cmake make dpkg-dev qt6-base-dev qt6-declarative-dev \
+            qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-window \
+            qml6-module-qtqml-workerscript qml6-module-qtquick-layouts qml6-module-qtquick-templates \
+            librsvg2-bin curl ubuntu-keyring gpgv squashfs-tools xorriso python3 \
+            qemu-system-x86 qemu-system-gui qemu-utils ovmf cpio
+      - name: Build desktop package
+        run: bash scripts/build-desktop.sh
+      - name: Fetch signed base media
+        run: bash scripts/fetch-media.sh
+      - name: Assemble DEX ISO
+        run: sudo bash scripts/remaster.sh ~/dex-build
+      - name: Verify ISO
+        run: |
+          sha256sum ~/dex-build/dex-os-0.2-amd64.iso > ~/dex-build/dex-os-0.2-amd64.iso.sha256
+          sha256sum -c ~/dex-build/dex-os-0.2-amd64.iso.sha256
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dex-os-iso
+          path: ~/dex-build/dex-os-0.2-amd64.iso
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ~/dex-build/dex-os-0.2-amd64.iso
+          generate_release_notes: true
