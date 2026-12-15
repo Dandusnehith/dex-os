@@ -1,6 +1,6 @@
 # DEX OS development status
 
-**Pre-release. No verified DEX ISO yet.**
+**Development ISO assembled; release and installation gates remain open.**
 
 ## Milestone 0 — workspace inspection
 
@@ -48,3 +48,9 @@ with the Ubuntu CD Image signing key, and `sha256sum -c` passed for the full
 `scripts/check-rootfs.sh` passed inside a disposable overlay on the staged
 filesystem. DEX Monitor loads using the distribution's own runtime libraries.
 The selected profile and installer files are present. No VM result yet.
+
+## Milestone 5 — first DEX ISO assembled
+
+`dex-os-development-amd64.iso` is 5,230,034,944 bytes. xorriso confirmed
+BIOS and UEFI El Torito entries and a GPT. This build retains the upstream
+volume label. VM verification uses OVMF and a new virtual disk.

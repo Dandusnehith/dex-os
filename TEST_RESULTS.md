@@ -19,3 +19,6 @@
   `studio.dsdex.desktop` from new-user defaults; layout, wallpaper, Calamares
   executable and Plasma Wayland session file found; chroot QML smoke test passed.
   The PowerShell-to-WSL wrapper reported a trailing CR after the check returned.
+- Image assembly passed. `xorriso -report_el_torito plain` found UEFI image
+  at LBA 2550975. ISO SHA-256:
+  `75283684e6df5e5b32d8e4b570f1ed4f6b95e128e895abc399ac74bf63503880`.
