@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=DEX Store
+GenericName=Software Center
+Comment=Discover and install applications
+Exec=dex-store
+Icon=dex-store
+Terminal=false
+Categories=System;PackageManager;
+StartupNotify=true
+Keywords=store;software;applications;install;flatpak;apt;

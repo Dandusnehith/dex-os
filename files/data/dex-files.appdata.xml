@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dex-files</id>
+  <name>DEX Files</name>
+  <summary>Professional file manager with tabs, sidebar, previews, search, and bookmarks</summary>
+  <description>
+    <p>DEX Files is a native C++/Qt 6 file manager built for the DEX OS desktop environment.</p>
+    <p>Features:</p>
+    <ul>
+      <li>Tabbed interface with multiple folder views</li>
+      <li>Dual-pane and single-pane modes</li>
+      <li>Grid and list view modes</li>
+      <li>Sidebar with places and bookmarks</li>
+      <li>Real-time search with filtering</li>
+      <li>Thumbnail previews for images, documents, videos</li>
+      <li>File operations: copy, move, rename, delete, trash</li>
+      <li>Archive support (zip, tar, 7z, rar)</li>
+      <li>Keyboard shortcuts and context menus</li>
+      <li>Native Wayland support with Qt 6</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/Dandusnehith/dex-os</url>
+  <url type="bugtracker">https://github.com/Dandusnehith/dex-os/issues</url>
+  <url type="help">https://github.com/Dandusnehith/dex-os/wiki</url>
+  <url type="donate">https://github.com/sponsors/Dandusnehith</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/Dandusnehith/dex-os/main/files/screenshots/dex-files-main.png</image>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.2.0" date="2026-12-15">
+      <description>Initial development release</description>
+    </release>
+  </releases>
+  <provides>
+    <binary>dex-files</binary>
+  </provides>
+  <project_group>DEX OS</project_group>
+  <project_license>GPL-3.0-or-later</project_license>
+  <categories>
+    <category>System</category>
+    <category>FileManager</category>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>file manager</keyword>
+    <keyword>file browser</keyword>
+    <keyword>DEX OS</keyword>
+    <keyword>Qt 6</keyword>
+    <keyword>Wayland</keyword>
+  </keywords>
+  <content_rating type="oars-1.1" />
+</component>

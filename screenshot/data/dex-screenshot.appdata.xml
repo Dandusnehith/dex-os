@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dex-screenshot</id>
+  <name>DEX Screenshot</name>
+  <summary>Screenshot capture and annotation tool</summary>
+  <description>
+    <p>DEX Screenshot is a native screenshot tool for DEX OS with annotation features.</    <p>Features:</p>
+    <ul>
+      <li>Capture full screen, window, or region</li>
+      <li>Delay capture with countdown</li>
+      <li>Annotation tools (arrows, shapes, text, blur)</li>
+      <li>Save to file or copy to clipboard</li>
+      <li>Multiple formats (PNG, JPEG, WebP)</li>
+      <li>Auto-save to Pictures/Screenshots</li>
+      <li>Keyboard shortcuts</li>
+      <li>Wayland and X11 support</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/Dandusnehith/dex-os</url>
+  <url type="bugtracker">https://github.com/Dandusnehith/dex-os/issues</url>
+  <releases>
+    <release version="0.2.0" date="2026-12-15">
+      <description>Initial development release</description>
+    </release>
+  </releases>
+  <provides>
+    <binary>dex-screenshot</binary>
+  </provides>
+  <project_group>DEX OS</project_group>
+  <project_license>GPL-3.0-or-later</project_license>
+  <categories>
+    <category>Graphics</category>
+    <category>Photography</category>
+  </categories>
+  <keywords>
+    <keyword>screenshot</keyword>
+    <keyword>capture</keyword>
+    <keyword>screen</keyword>
+    <keyword>annotation</keyword>
+  </keywords>
+  <content_rating type="oars-1.1" />
+</component>

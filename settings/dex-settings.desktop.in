@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=DEX Settings
+GenericName=System Settings
+Comment=Configure system settings
+Exec=dex-settings
+Icon=dex-settings
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true
+Keywords=settings;configuration;preferences;system;

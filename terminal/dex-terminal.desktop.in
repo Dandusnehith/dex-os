@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=DEX Terminal
+GenericName=Terminal
+Comment=Run commands in a terminal
+Exec=dex-terminal
+Icon=dex-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+StartupNotify=true
+Keywords=shell;prompt;command;commandline;

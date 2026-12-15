@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=DEX Clipboard
+GenericName=Clipboard Manager
+Comment=Manage clipboard history
+Exec=dex-clipboard
+Icon=dex-clipboard
+Terminal=false
+Categories=Utility;System;
+StartupNotify=true
+Keywords=clipboard;history;copy;paste;

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=DEX Screenshot
+GenericName=Screenshot
+Comment=Capture screenshots and annotate them
+Exec=dex-screenshot
+Icon=dex-screenshot
+Terminal=false
+Categories=Graphics;Photography;
+StartupNotify=true
+Keywords=screenshot;capture;screen;annotation;

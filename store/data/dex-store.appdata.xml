@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dex-store</id>
+  <name>DEX Store</name>
+  <summary>Application discovery and installation center</summary>
+  <description>
+    <p>DEX Store is the application discovery and installation center for DEX OS.</p>
+    <p>Features:</p>
+    <ul>
+      <li>Browse and search applications by category</li>
+      <li>Support for Flatpak and APT packages</li>
+      <li>Application ratings and reviews</li>
+      <li>Automatic updates</li>
+      <li>Screenshots and descriptions</li>
+      <li>Secure installation with polkit</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/Dandusnehith/dex-os</url>
+  <url type="bugtracker">https://github.com/Dandusnehith/dex-os/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/Dandusnehith/dex-os/main/store/screenshots/dex-store-main.png</image>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.2.0" date="2026-12-15">
+      <description>Initial development release</description>
+    </release>
+  </releases>
+  <provides>
+    <binary>dex-store</binary>
+  </provides>
+  <project_group>DEX OS</project_group>
+  <project_license>GPL-3.0-or-later</project_license>
+  <categories>
+    <category>System</category>
+    <category>PackageManager</category>
+  </categories>
+  <keywords>
+    <keyword>store</keyword>
+    <keyword>software</keyword>
+    <keyword>applications</keyword>
+    <keyword>install</keyword>
+    <keyword>flatpak</keyword>
+    <keyword>apt</keyword>
+  </keywords>
+  <content_rating type="oars-1.1" />
+</component>

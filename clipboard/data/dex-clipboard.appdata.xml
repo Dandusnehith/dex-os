@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dex-clipboard</id>
+  <name>DEX Clipboard</name>
+  <summary>Clipboard history manager with privacy controls</summary>
+  <description>
+    <p>DEX Clipboard is a native clipboard history manager for DEX OS.</p>
+    <p>Features:</p>
+    <ul>
+      <li>Clipboard history with search</li>
+      <li>Pin frequently used items</li>
+      <li>Privacy mode (exclude sensitive apps)</li>
+      <li>Cross-device sync (optional)</li>
+      <li>Image and text support</li>
+      <li>Auto-clear after configurable time</li>
+      <li>Keyboard shortcuts for quick access</li>
+      <li>Encrypted local storage</li>
+      <li>Export/import history</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/Dandusnehith/dex-os</url>
+  <url type="bugtracker">https://github.com/Dandusnehith/dex-os/issues</url>
+  <releases>
+    <release version="0.2.0" date="2026-12-15">
+      <description>Initial development release</description>
+    </release>
+  </releases>
+  <provides>
+    <binary>dex-clipboard</binary>
+  </provides>
+  <project_group>DEX OS</project_group>
+  <project_license>GPL-3.0-or-later</project_license>
+  <categories>
+    <category>Utility</category>
+    <category>System</category>
+  </categories>
+  <keywords>
+    <keyword>clipboard</keyword>
+    <keyword>history</keyword>
+    <keyword>copy</keyword>
+    <keyword>paste</keyword>
+    <keyword>privacy</keyword>
+  </keywords>
+  <content_rating type="oars-1.1" />
+</component>

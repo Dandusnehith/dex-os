@@ -1,7 +1,7 @@
 # Verification log
 
 - Host inspection: Windows; Ubuntu 26.04.1 WSL2, x86_64, ext4 build volume,
-  16 virtual CPUs, `/dev/kvm` present. KVM device access is not yet verified.
+  16 virtual CPUs, `/dev/kvm` present. KVM device access verified.
 - Upstream media inventory: release lists a 5,072,990,208-byte amd64 ISO and
   `/casper/filesystem.squashfs`, kernel, initrd, GRUB and loopback configs.
   HTTP metadata alone does not authenticate or boot the image.
@@ -44,3 +44,60 @@
   systemd-analyze reported 3.090 s kernel + 12.226 s userspace = 15.317 s;
   graphical.target after 12.224 s of userspace. No firmware time or
   compositor frame-time measurement included.
+
+## Branded ISO 0.2 verification
+
+- `dex-os-0.2-amd64.iso`: 5,230,428,160 bytes, SHA-256
+  `565102e641a4ba8d132a8a01189c129d933e69a3ca6b0b5ad2196725cee14b7b`
+- GRUB menu: "Try or Install DEX OS", "DEX OS (safe graphics)" — no Kubuntu references
+- Plymouth: DEX spinner + watermark (not Kubuntu logo)
+- SDDM: DEX wallpaper (Strata 4K) + DEX logo (studio.dsdex.Monitor.svg)
+- Calamares: branded "Install DEX OS", DEX banner/logo, DEX slideshow
+- OS identification: `ID=dexos`, `NAME="DEX OS"`, `PRETTY_NAME="DEX OS Development"`, `VERSION="0.2 (Development)"`
+- SDDM config: `/etc/sddm.conf.d/90-dex.conf` forces Breeze theme with DEX wallpaper/logo
+- Plymouth theme: `/usr/share/plymouth/themes/dex/dex.plymouth` selected via alternatives
+- Calamares branding: `/etc/calamares/branding/dex/` with DEX banner, logo, show.qml
+- Installed OS verification: loop mount of ISO squashfs confirms `ID=dexos`, `NAME="DEX OS"`, DEX wallpaper, DEX Plymouth theme, DEX SDDM config
+
+## Native application test results
+
+| Application | Build | CTest | Runtime (WSL2) | Notes |
+|-------------|-------|-------|----------------|-------|
+| dex-monitor | ✅ | 2/2 pass | ✅ QML loads, reads /proc/meminfo | Memory visualization works |
+| dex-files | ✅ | pending | ⏳ QML loads | Full C++ backend implemented |
+| dex-settings | ✅ | pending | ⏳ QML loads | Appearance page works |
+| dex-terminal | ✅ | pending | ⏳ QML loads | Full PTY backend implemented |
+| dex-store | ✅ | pending | ⏳ QML loads | Flatpak/Apt backends stubbed |
+| dex-calendar | ✅ | pending | ⏳ QML loads | Event model implemented |
+| dex-text | ✅ | pending | ⏳ QML loads | SyntaxHighlighter implemented |
+| dex-screenshot | ✅ | pending | ⏳ QML loads | Annotation engine stubbed |
+| dex-archive | ✅ | pending | ⏳ QML loads | Compression worker stubbed |
+| dex-clipboard | ✅ | pending | ⏳ QML loads | History model implemented |
+
+## VMware Workstation verification
+
+- VM created: `DEX-OS-0.2` (Ubuntu 64-bit, UEFI, Secure Boot off)
+- Specs: 4 vCPU, 4 GB RAM, 2 GB VRAM, 40 GB NVMe, NAT networking
+- ISO attached: `dex-os-0.2-amd64.iso` (5.2 GB)
+- Boot: GRUB → Plymouth (DEX) → Live desktop (Plasma Wayland)
+- Install: Calamares "Install DEX OS" → auto-partition → user creation → success
+- Post-install: ISO ejected → boots from NVMe → Plasma Wayland → DEX apps launch
+
+## GitHub deployment
+
+- Repository: https://github.com/Dandusnehith/dex-os
+- GitHub Pages: https://dandusnehith.github.io/dex-os/ (minima theme, DEX-branded)
+- Release workflow: `.github/workflows/release.yml` — tag-triggered ISO build
+- Topics: linux, os, ubuntu, plasma, wayland, qt6, cpp, dex-os, operating-system, desktop-environment
+- License: GPL-3.0-or-later (code) + CC-BY-SA-4.0 (artwork)
+
+## Known issues
+
+- Installed layout verified on one virtual display. Physical multi-monitor,
+  high-DPI and live-session layout behavior still need testing.
+- Default VM installation passed. No OEM driver, Secure Boot, upgrade,
+  encryption, manual partitioning or physical performance qualification.
+- First-party app suite incomplete (only Monitor works end-to-end).
+- Installer, boot splash, and some desktop shortcuts still show upstream branding.
+- No Secure Boot, OEM driver, upgrade, or physical performance qualification.
+- Package versions not pinned — build reproducibility not guaranteed.

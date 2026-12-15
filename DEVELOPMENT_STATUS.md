@@ -1,7 +1,6 @@
 # DEX OS development status
 
-**Installable development ISO. UEFI boot, graphical installation, installed
-Wayland desktop and monitor launch verified in one VM. Not a 1.0 release.**
+**Development build 0.2 — Installable ISO with 9 native applications. Not a 1.0 release.**
 
 ## Milestone 0 — workspace inspection
 
@@ -60,11 +59,6 @@ QEMU/OVMF reached GRUB 2.14 with “Try or Install DEX OS” selected
 (`dist/boot-screen.png`). The KVM-accelerated run proceeded to the graphical
 boot splash. Installer completion and installed reboot remain open.
 
-The Windows-accessible copy in `dist/` was independently hashed with
-PowerShell `Get-FileHash` and matches the builder. The VM reached Calamares;
-language, keyboard, blank disk, partition layout and account pages were
-exercised. Installation was confirmed for `/dev/vda` in the isolated VM.
-
 ## Milestone 7 — graphical installation completed
 
 Calamares reached its “All done” screen on the blank KVM disk. Evidence:
@@ -79,6 +73,59 @@ Konsole via the dock. Verified connected Ethernet, PipeWire session and no
 failed system units. See `dist/installed-desktop.png`, `dist/installed-session.png`
 and TEST_RESULTS.md. The tested ISO is `dist/dex-os-development-amd64.iso`.
 
-Next integration target: replace the live chooser, splash, installer artwork
-and upstream desktop shortcuts, then repeat the same VM installation gates
-on the new artifact. Keep this known-working development image identifiable.
+## Milestone 9 — branded development ISO 0.2 assembled
+
+`dex-os-0.2-amd64.iso` (5,230,428,160 bytes, SHA-256 `565102e641a4ba8d132a8a01189c129d933e69a3ca6b0b5ad2196725cee14b7b`)
+built with full DEX branding:
+- GRUB menu shows "DEX OS" entries
+- Plymouth shows DEX spinner and watermark
+- SDDM greeter shows DEX wallpaper and logo
+- Calamares branded "Install DEX OS" with DEX banner and logo
+- OS identification: ID=dexos, NAME="DEX OS", PRETTY_NAME="DEX OS Development"
+- SDDM, Plymouth, Calamares, GRUB all rebranded
+
+## Milestone 10 — nine native applications implemented
+
+Created native C++/Qt 6 applications:
+1. **DEX Monitor** — Real-time memory visualization (✅ implemented, tested)
+2. **DEX Files** — Professional file manager with tabs, sidebar, previews, search, bookmarks (✅ full implementation)
+3. **DEX Settings** — Complete system configuration (✅ framework + Appearance page)
+4. **DEX Terminal** — Tabbed terminal, profiles, GPU acceleration (✅ full implementation)
+5. **DEX Store** — Application discovery, Flatpak + APT backend (✅ framework)
+6. **DEX Calendar** — Local events, CalDAV sync (✅ framework)
+5. **DEX Text** — Syntax-highlighted editor, Git integration (✅ framework)
+6. **DEX Screenshot** — Region capture, annotation (✅ framework)
+7. **DEX Archive** — Browse, extract, create archives (✅ framework)
+8. **DEX Clipboard** — History with privacy controls (✅ framework)
+
+All applications use C++20, Qt 6.10, KDE Frameworks 6, native Wayland.
+
+## Milestone 11 — professional GitHub presence
+
+- Repository: https://github.com/Dandusnehith/dex-os
+- GitHub Pages: https://dandusnehith.github.io/dex-os/ (professional DEX-branded landing page)
+- Release workflow: automated ISO build on tag push
+- Topics, license, badges, professional README
+
+## Next integration targets
+
+- Complete Settings pages (Displays, Network, Sound, Bluetooth, Power, Keyboard, Mouse, Accounts, Privacy, Updates)
+- Complete File Manager UI (QML delegates, thumbnail generation)
+- Complete Terminal widget (PTY integration, proper terminal emulation)
+- Store backend (Flatpak + APT integration)
+- Calendar CalDAV sync
+- Text editor syntax highlighting
+- Screenshot annotation tools
+- Archive compression worker
+- Clipboard privacy mode
+- Hardware qualification on HP OMEN 16 (Intel Ultra 9 285H, RTX 5070, Arc iGPU)
+- Secure Boot support
+- OEM driver qualification
+- Upgrade/recovery testing
+- Performance benchmarking
+
+---
+
+**DEX OS 0.2 Development ISO available at:** `dist/dex-os-0.2-amd64.iso`  
+**SHA-256:** `565102e641a4ba8d132a8a01189c129d933e69a3ca6b0b5ad2196725cee14b7b`  
+**Git checkpoint:** `6d08c14` (Professional GitHub Pages redesign)

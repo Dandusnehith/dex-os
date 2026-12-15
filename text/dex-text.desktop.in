@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=DEX Text
+GenericName=Text Editor
+Comment=Create and edit text files
+Exec=dex-text
+Icon=dex-text
+Terminal=false
+Categories=Utility;TextEditor;Development;
+StartupNotify=true
+MimeType=text/plain;text/x-csrc;text/x-c++src;text/x-python;text/x-java;text/x-javascript;text/html;text/css;application/json;application/xml;
+StartupNotify=true
+Keywords=editor;text;code;programming;

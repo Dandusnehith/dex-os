@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=DEX Archive
+GenericName=Archive Manager
+Comment=Create, view, and extract archives
+Exec=dex-archive
+Icon=dex-archive
+Terminal=false
+Categories=Utility;Archiving;Compression;
+StartupNotify=true
+MimeType=application/zip;application/x-tar;application/x-gzip;application/x-bzip2;application/x-7z-compressed;application/x-rar;
+StartupNotify=true
+Keywords=archive;compress;extract;zip;tar;gzip;7z;rar;

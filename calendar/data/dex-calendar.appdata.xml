@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dex-calendar</id>
+  <name>DEX Calendar</name>
+  <summary>Manage events and appointments</summary>
+  <description>
+    <p>DEX Calendar is a native calendar application for DEX OS.</p>
+    <p>Features:</p>
+    <ul>
+      <li>Month, week, and day views</li>
+      <li>Event creation and editing</li>
+      <li>Recurring events support</li>
+      <li>CalDAV synchronization</li>
+      <li>Desktop notifications</li>
+      <li>Multiple calendars with colors</li>
+      <li>Event search</li>
+      <li>Import/export ICS files</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/Dandusnehith/dex-os</url>
+  <url type="bugtracker">https://github.com/Dandusnehith/dex-os/issues</url>
+  <releases>
+    <release version="0.2.0" date="2026-12-15">
+      <description>Initial development release</description>
+    </release>
+  </releases>
+  <provides>
+    <binary>dex-calendar</binary>
+  </provides>
+  <project_group>DEX OS</project_group>
+  <project_license>GPL-3.0-or-later</project_license>
+  <categories>
+    <category>Office</category>
+    <category>Calendar</category>
+  </categories>
+  <keywords>
+    <keyword>calendar</keyword>
+    <keyword>events</keyword>
+    <keyword>appointments</keyword>
+    <keyword>schedule</keyword>
+    <keyword>caldav</keyword>
+  </keywords>
+  <content_rating type="oars-1.1" />
+</component>

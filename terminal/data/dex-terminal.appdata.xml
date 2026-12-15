@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dex-terminal</id>
+  <name>DEX Terminal</name>
+  <summary>Modern terminal emulator with tabs, profiles, and GPU acceleration</summary>
+  <description>
+    <p>DEX Terminal is a modern, native C++/Qt 6 terminal emulator built for the DEX OS desktop environment.</p>
+    <p>Features:</p>
+    <ul>
+      <li>Tabbed interface with drag-and-drop reordering</li>
+      <li>Multiple profiles with custom shells, fonts, and colors</li>
+      <li>GPU-accelerated rendering via Qt Quick</li>
+      <li>True color (24-bit) and 256-color support</li>
+      <li>Ligature support for programming fonts</li>
+      <li>Split panes (horizontal/vertical)</li>
+      <li>Search and scrollback history</li>
+      <li>Customizable keybindings</li>
+      <li>GPU-accelerated text rendering</li>
+      <li>Wayland native with XWayland fallback</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/Dandusnehith/dex-os</url>
+  <url type="bugtracker">https://github.com/Dandusnehith/dex-os/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/Dandusnehith/dex-os/main/terminal/screenshots/dex-terminal-main.png</image>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.2.0" date="2026-12-15">
+      <description>Initial development release</description>
+    </release>
+  </releases>
+  <provides>
+    <binary>dex-terminal</binary>
+  </provides>
+  <project_group>DEX OS</project_group>
+  <project_license>GPL-3.0-or-later</project_license>
+  <categories>
+    <category>System</category>
+    <category>TerminalEmulator</category>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>terminal</keyword>
+    <keyword>shell</keyword>
+    <keyword>command line</keyword>
+    <keyword>DEX OS</keyword>
+    <keyword>Qt 6</keyword>
+    <keyword>Wayland</keyword>
+  </keywords>
+  <content_rating type="oars-1.1" />
+</component>

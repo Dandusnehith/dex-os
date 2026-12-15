@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dex-archive</id>
+  <name>DEX Archive</name>
+  <summary>Archive manager for creating and extracting archives</summary>
+  <description>
+    <p>DEX Archive is a native archive manager for DEX OS supporting multiple formats.</    <p>Features:</p>
+    <ul>
+      <li>Browse archive contents without extracting</li>
+      <li>Extract files with drag-and-drop</li>
+      <li>Create new archives (zip, tar, 7z, etc.)</li>
+      <li>Compression level selection</li>
+      <li>Password protection for supported formats</li>
+      <li>Split large archives</li>
+      <li>Verify archive integrity</li>
+      <li>Context menu integration</li>
+      <li>Batch operations</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/Dandusnehith/dex-os</url>
+  <url type="bugtracker">https://github.com/Dandusnehith/dex-os/issues</url>
+  <releases>
+    <release version="0.2.0" date="2026-12-15">
+      <description>Initial development release</description>
+    </release>
+  </releases>
+  <provides>
+    <binary>dex-archive</binary>
+  </provides>
+  <project_group>DEX OS</project_group>
+  <project_license>GPL-3.0-or-later</project_license>
+  <categories>
+    <category>Utility</category>
+    <category>Archiving</category>
+    <category>Compression</category>
+  </categories>
+  <keywords>
+    <keyword>archive</keyword>
+    <keyword>compress</keyword>
+    <keyword>extract</keyword>
+    <keyword>zip</keyword>
+    <keyword>tar</keyword>
+    <keyword>7z</keyword>
+    <keyword>rar</keyword>
+  </keywords>
+  <content_rating type="oars-1.1" />
+</component>

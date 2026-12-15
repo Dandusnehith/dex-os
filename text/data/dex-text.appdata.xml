@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dex-text</id>
+  <name>DEX Text</name>
+  <summary>Clean text editor with syntax highlighting</summary>
+  <description>
+    <p>DEX Text is a native text editor for DEX OS with syntax highlighting and modern features.</    <p>Features:</p>
+    <ul>
+      <li>Syntax highlighting for 100+ languages</li>
+      <li>Tabbed interface with multiple files</li>
+      <li>Find and replace with regex support</li>
+      <li>Line numbers and minimap</li>
+      <li>Git integration (diff, blame, commit)</li>
+      <li>Bracket matching and auto-indentation</li>
+      <li>Multiple cursors and selections</li>
+      <li>Split view editing</li>
+      <li>Themes and customizable keybindings</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/Dandusnehith/dex-os</url>
+  <url type="bugtracker">https://github.com/Dandusnehith/dex-os/issues</url>
+  <releases>
+    <release version="0.2.0" date="2026-12-15">
+      <description>Initial development release</description>
+    </release>
+  </releases>
+  <provides>
+    <binary>dex-text</binary>
+  </provides>
+  <project_group>DEX OS</project_group>
+  <project_license>GPL-3.0-or-later</project_license>
+  <categories>
+    <category>Utility</category>
+    <category>TextEditor</category>
+    <category>Development</category>
+  </categories>
+  <keywords>
+    <keyword>editor</keyword>
+    <keyword>text</keyword>
+    <keyword>code</keyword>
+    <keyword>programming</keyword>
+    <keyword>syntax highlighting</keyword>
+  </keywords>
+  <content_rating type="oars-1.1" />
+</component>

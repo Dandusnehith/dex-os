@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=DEX Calendar
+GenericName=Calendar
+Comment=Manage events and appointments
+Exec=dex-calendar
+Icon=dex-calendar
+Terminal=false
+Categories=Office;Calendar;
+StartupNotify=true
+Keywords=calendar;events;appointments;schedule;
