@@ -33,3 +33,9 @@ For a failed image build, keep the failure log and staging directory; the
 source ISO can be reverified and used again. For installed VM tests, take
 a powered-off snapshot before updates; revert that VM snapshot if startup
 fails. Bare-metal recovery and dual-boot procedures are not validated.
+
+The development artifact inventory in `dist/dex-os-development-amd64.packages.tsv`
+lists every installed dpkg package in the live rootfs, with version and
+architecture (2,282 entries for the first image). This captures the built
+package set; reproducing every byte also requires locking build timestamps,
+repository snapshots and image-tool versions.

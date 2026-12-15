@@ -52,3 +52,6 @@ xorriso -indev "$base" -outdev "$work/output.iso" \
     -map md5sum.txt /md5sum.txt -boot_image any replay -commit
 mv -n "$work/output.iso" "$out"
 sha256sum "$out" > "$out.sha256"
+chroot "$root" dpkg-query -W -f='${db:Status-Status}\t${binary:Package}\t${Version}\t${Architecture}\n' |
+    awk -F '\t' '$1 == "installed" {print $2 "\t" $3 "\t" $4}' |
+    LC_ALL=C sort > "${out%.iso}.packages.tsv"

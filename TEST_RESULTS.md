@@ -25,3 +25,7 @@
 - UEFI boot: GRUB menu captured via QMP on an OVMF/q35 VM. Hardware-assisted
   test: `info kvm` reported enabled; selecting the default entry reached Plymouth.
   The splash still uses Kubuntu artwork.
+- Windows copy: 5,230,034,944 bytes, matching SHA-256 via `Get-FileHash`.
+  Read-only loop mount of the DEX image passed `md5sum --quiet -c md5sum.txt`.
+- Calamares summary (`dist/installer-summary.png`): 40 GiB blank `/dev/vda`,
+  GPT, 300 MiB FAT32 EFI, ext4 root. The installer reached filesystem unpack.

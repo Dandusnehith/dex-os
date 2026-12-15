@@ -60,3 +60,8 @@ volume label. VM verification uses OVMF and a new virtual disk.
 QEMU/OVMF reached GRUB 2.14 with “Try or Install DEX OS” selected
 (`dist/boot-screen.png`). The KVM-accelerated run proceeded to the graphical
 boot splash. Installer completion and installed reboot remain open.
+
+The Windows-accessible copy in `dist/` was independently hashed with
+PowerShell `Get-FileHash` and matches the builder. The VM reached Calamares;
+language, keyboard, blank disk, partition layout and account pages were
+exercised. Installation was confirmed for `/dev/vda` in the isolated VM.
