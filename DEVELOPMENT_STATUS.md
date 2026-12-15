@@ -30,3 +30,9 @@ The build also rasterized the original 3840×2160 wallpaper. The Plasma
 layout is authored; a real Plasma session is still needed to verify it.
 Builder: `/home/dandu/dex-build`. Next image input: signed Kubuntu 26.04.1
 amd64 media. Do not treat a partial download as an ISO build.
+
+## Milestone 2 — Debian package built
+
+`dist/dex-desktop_0.1.0_amd64.deb` contains the compiled monitor and shell
+assets. Inspected the package metadata and all installed paths using dpkg-deb;
+both native tests passed again. The package is a desktop component, not an ISO.

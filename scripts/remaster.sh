@@ -18,8 +18,8 @@ xorriso -osirrox on -indev "$base" -extract /casper/filesystem.squashfs base.squ
     -extract /boot/grub/grub.cfg grub.cfg -extract /boot/grub/loopback.cfg loopback.cfg \
     -extract /md5sum.txt md5sum.txt
 unsquashfs -no-progress -d rootfs base.squashfs
-DESTDIR="$work/rootfs" cmake --install "$build/desktop"
 root=rootfs
+dpkg --root="$work/$root" --no-triggers -i "$build/desktop/dex-desktop_0.1.0_amd64.deb"
 # Keep the upstream codename and package origins for package/driver selection.
 sed -i -E 's/^PRETTY_NAME=.*/PRETTY_NAME="DEX OS Development"/;s/^NAME=.*/NAME="DEX OS"/;s/^LOGO=.*/LOGO=studio.dsdex.Monitor/' "$root/usr/lib/os-release"
 install -d "$root/etc/skel/.config"

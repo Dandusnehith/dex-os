@@ -27,5 +27,6 @@ unavailable state. No D-Bus services or network listeners are introduced.
 
 Remaster only a signature- and digest-checked amd64 base. Replay its boot
 equipment with xorriso. Preserve APT archive identity and upstream legal
-notices. Changes currently ship inside the live rootfs; updates to DEX
-components need a separately maintained Debian package before release.
+notices. CPack builds `dex-desktop` with shared library dependencies detected
+by dpkg-shlibdeps and explicit QML runtime dependencies. The remaster installs
+this package into the live rootfs. No DEX update repository is published.

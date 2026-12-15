@@ -25,3 +25,13 @@ add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/3840x2160.png"
 add_custom_target(wallpaper ALL DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/3840x2160.png")
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/3840x2160.png" DESTINATION share/wallpapers/DexStrata/contents/images)
 install(FILES desktop/wallpaper.json DESTINATION share/wallpapers/DexStrata RENAME metadata.json)
+
+set(CPACK_GENERATOR DEB)
+set(CPACK_PACKAGE_NAME dex-desktop)
+set(CPACK_PACKAGE_CONTACT "DS_DEX_DEV Studios")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "DEX desktop profile, artwork and native memory monitor")
+set(CPACK_PACKAGING_INSTALL_PREFIX /usr)
+set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "plasma-desktop, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-window, qml6-module-qtquick-templates, qml6-module-qtqml-workerscript")
+include(CPack)

@@ -9,3 +9,6 @@
   Qt 6.10.2. Fixed a missing `QList` include found by compilation. CTest:
   `memory-accounting` passed; `monitor-smoke` loaded QML and exited cleanly
   using software rendering/offscreen. Total CTest time 0.32 s.
+- CPack produced a 136,822-byte amd64 Debian package. `dpkg-deb -I` and
+  `dpkg-deb -c` verified metadata and content inventory. SHA-256 of this build:
+  `02e5781123381355787a781431366bf42e24393377db99f4e63499b3c875521c`.

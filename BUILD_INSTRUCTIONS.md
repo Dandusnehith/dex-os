@@ -6,7 +6,7 @@ come from the signed Ubuntu archive; exact package versions are not locked yet.
 
 ```sh
 sudo apt-get update
-sudo apt-get install g++ cmake make qt6-base-dev qt6-declarative-dev \
+sudo apt-get install g++ cmake make dpkg-dev qt6-base-dev qt6-declarative-dev \
   qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-window \
   qml6-module-qtqml-workerscript qml6-module-qtquick-layouts qml6-module-qtquick-templates \
   librsvg2-bin curl ubuntu-keyring gpgv squashfs-tools xorriso python3 \
