@@ -15,3 +15,7 @@
 - `bash scripts/fetch-media.sh`: resumed transfer, good manifest signature
   from `843938DF228D22F7B3742BC0D94AA3F0EFE21092`; base image SHA-256
   `831e4d4bb85098339ba43d3502cd6619b27e76daf37246a084cd68a6413090b8` passed.
+- Staged rootfs: package state `install ok installed`; `kreadconfig6` reads
+  `studio.dsdex.desktop` from new-user defaults; layout, wallpaper, Calamares
+  executable and Plasma Wayland session file found; chroot QML smoke test passed.
+  The PowerShell-to-WSL wrapper reported a trailing CR after the check returned.

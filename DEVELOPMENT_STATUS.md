@@ -42,3 +42,9 @@ both native tests passed again. The package is a desktop component, not an ISO.
 Resumed the interrupted transfer. `gpgv` authenticated the release manifest
 with the Ubuntu CD Image signing key, and `sha256sum -c` passed for the full
 26.04.1 amd64 ISO. DEX image assembly started in the WSL ext4 builder.
+
+## Milestone 4 — staged distribution userspace checked
+
+`scripts/check-rootfs.sh` passed inside a disposable overlay on the staged
+filesystem. DEX Monitor loads using the distribution's own runtime libraries.
+The selected profile and installer files are present. No VM result yet.
