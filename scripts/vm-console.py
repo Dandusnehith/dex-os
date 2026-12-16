@@ -56,6 +56,8 @@ if __name__ == "__main__":
                     events = [{"type": "key", "data": {"key": code, "down": True}} for code in codes]
                     events.extend({"type": "key", "data": {"key": code, "down": False}} for code in reversed(codes))
                     request(stream, "input-send-event", events=events)
+                    # Avoid overflowing the emulated keyboard during long commands.
+                    time.sleep(0.025)
             elif args.click:
                 x, y, width, height = args.click
                 if not (0 <= x < width and 0 <= y < height and min(width, height) >= 2):

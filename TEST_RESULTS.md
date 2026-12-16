@@ -1,5 +1,25 @@
 # Verification log
 
+## Graphite R2 — UEFI VM preview
+
+- `dist/graphite-r2/dex-os-0.2-amd64.iso` (5,230,952,448 bytes).
+  SHA-256 `db6029099b03885b3dd03b8b12f115a105f0baf7f68cca648f9765243da5bd6c`
+  matched on Linux, Windows and the concatenated three release parts.
+- Independent ISO verification passed. The package inventory matches Graphite.
+  Files was rebuilt with a Places model; the other nine application binaries
+  are unchanged. Calendar, Clipboard and Text were repackaged with matching
+  executable hashes.
+- OVMF displayed the [graphical DEX boot menu](docs/assets/images/r2-grub.png).
+  In the live session the [Files sidebar](docs/assets/images/r2-home.png)
+  navigated from Home to Downloads and back.
+- [Calamares completed installation](docs/assets/images/r2-finish.png) to a
+  new 40 GiB virtio disk. QMP confirmed an empty optical drive on restart.
+- Password login succeeded after disk-only boot. [Installed R2 checks](docs/assets/images/r2-runtime.png)
+  showed Wayland on `/dev/vda2`, zero failed system units, no `dpkg --audit`
+  findings and all ten application smoke tests exiting 0.
+- GitHub's SHA-256 digests matched the local copies of the three ISO parts,
+  checksum file and package inventory.
+
 ## DEX OS 0.2 Graphite — ten-package image
 
 - ISO: `dist/graphite/dex-os-0.2-amd64.iso`, 5,230,952,448 bytes.
@@ -28,6 +48,10 @@
   Screenshot captured and previewed the desktop, Settings opened display
   controls and Store opened the installed software view. Files showed the
   home directory and opened a second tab, but the Places sidebar was empty.
+- A second cold boot with no optical media reached password login. After a
+  further reboot, `kreadconfig6` returned the saved `SingleClick=true` value
+  and Calendar showed the previously entered 22:20 event. `apt-get -s upgrade`
+  listed pending updates; this was a simulation only.
 - [Installer](docs/assets/images/graphite-installer.png) ·
   [Completion](docs/assets/images/graphite-installed.png) ·
   [Login](docs/assets/images/graphite-login.png) ·

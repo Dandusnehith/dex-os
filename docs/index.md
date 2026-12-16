@@ -1,7 +1,7 @@
 ---
 layout: home
 title: DEX OS
-description: Premium minimalist Linux desktop OS — Ubuntu 26.04 LTS, Plasma 6/Wayland, Qt 6, original DEX Design System
+description: Explore DEX OS Graphite R2, a Linux desktop with ten native apps, a floating dock and a graphical installer for UEFI virtual machines.
 ---
 
 <!-- Hero is included via _includes/hero.html -->

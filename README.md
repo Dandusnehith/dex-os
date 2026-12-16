@@ -4,7 +4,7 @@ DEX OS is a Linux desktop for x86-64 UEFI systems. It combines the DEX Graphite
 desktop, a floating dock, the Strata wallpaper and ten Qt 6 applications with
 the Ubuntu 26.04.1 package archive and Plasma 6 on Wayland.
 
-**Development build 0.2** · [Project site](https://dandusnehith.github.io/dex-os/) ·
+**0.2 Graphite R2 VM preview** · [Download and verify](https://dandusnehith.github.io/dex-os/download/) ·
 [Verification log](TEST_RESULTS.md) · [Known issues](KNOWN_ISSUES.md)
 
 ![DEX OS Graphite live desktop in QEMU](docs/assets/images/desktop.png)

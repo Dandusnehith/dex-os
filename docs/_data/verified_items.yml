@@ -5,3 +5,4 @@
 - UEFI live desktop boot on QEMU/KVM
 - Installation to a blank 40 GiB virtual disk and password login after ISO removal
 - All ten applications launched in the installed Wayland session
+- Desktop preference and Calendar event retained across reboot

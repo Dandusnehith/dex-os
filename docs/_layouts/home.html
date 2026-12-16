@@ -67,12 +67,12 @@
         </header>
         <div class="download-card">
           <div class="download-info">
-            <h3>DEX OS 0.2 Development ISO</h3>
+            <h3>DEX OS 0.2 Graphite R2</h3>
             <ul class="download-meta">
               <li><strong>Size:</strong> 5.2 GB</li>
               <li><strong>Architecture:</strong> x86_64 (UEFI only)</li>
               <li><strong>SHA-256:</strong> Check against the file supplied with your build.</li>
-              <li><strong>Base:</strong> Ubuntu 26.04.1 LTS</li>
+              <li><strong>Format:</strong> Three parts, one bootable ISO</li>
             </ul>
           </div>
           <div class="download-actions">
@@ -104,10 +104,10 @@
             <div class="step-content">
               <h3>Create VM</h3>
               <ul>
-                <li>Guest OS: <strong>Ubuntu 64-bit</strong></li>
+                <li>Guest OS: <strong>64-bit Linux</strong></li>
                 <li>Firmware: <strong>UEFI</strong> (Secure Boot: <strong>DISABLED</strong>)</li>
-                <li>4 vCPU, 4 GB RAM, 2 GB VRAM, 3D acceleration <strong>ON</strong></li>
-                <li>40 GB <strong>NVMe</strong> disk</li>
+                <li>4 vCPUs and 4 GiB RAM</li>
+                <li>New blank 40 GiB virtual disk</li>
                 <li>Attach ISO as CD/DVD — <strong>Connect at power on</strong></li>
               </ul>
             </div>
@@ -129,7 +129,7 @@
         </ol>
         <div class="step-links">
           <a href="{{ '/download/' | relative_url }}" class="btn btn--secondary">Full Installation Guide</a>
-          <a href="https://github.com/Dandusnehith/dex-os/blob/main/scripts/qemu-launch-10g.sh" class="btn btn--secondary">QEMU Launch Script</a>
+          <a href="https://github.com/Dandusnehith/dex-os/blob/main/scripts/live-vm.sh" class="btn btn--secondary">QEMU Launch Script</a>
         </div>
       </div>
     </section>

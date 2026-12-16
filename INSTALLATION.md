@@ -1,6 +1,7 @@
 # DEX OS development image — VM installation
 
-Check `Get-FileHash dist/graphite/dex-os-0.2-amd64.iso` against the `.sha256`
+Follow the [download and joining instructions](https://dandusnehith.github.io/dex-os/download/).
+Check `Get-FileHash dex-os-0.2-amd64.iso` against the `.sha256`
 file that accompanies the same build.
 
 1. Use a disposable amd64 UEFI VM. The tested geometry is Q35, 4 virtual

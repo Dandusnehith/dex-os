@@ -39,6 +39,12 @@ jobs:
           sha256sum "$iso" > "$GITHUB_WORKSPACE/release/$iso.sha256"
           split -b 1800M -d "$iso" "$GITHUB_WORKSPACE/release/$iso.part"
           cp *.tsv "$GITHUB_WORKSPACE/release/"
+          cd "$GITHUB_WORKSPACE/release"
+          # Both documented join commands expect exactly three numbered parts.
+          test ! -e "$iso.part03"
+          cat "$iso.part00" "$iso.part01" "$iso.part02" | sha256sum > joined.sha256
+          test "$(cut -d ' ' -f1 joined.sha256)" = "$(cut -d ' ' -f1 "$iso.sha256")"
+          rm joined.sha256
       - name: Stage release for VM testing
         uses: softprops/action-gh-release@v2
         with:

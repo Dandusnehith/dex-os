@@ -1,7 +1,7 @@
 # Known issues
 
-- The tested OVMF firmware displayed the branded text menu instead of the
-  optional graphical GRUB theme. Legacy BIOS has not been boot-tested.
+- Legacy BIOS has not been boot-tested. Graphite R2 displayed the graphical
+  boot menu on OVMF; the first Graphite ISO used a text menu.
 
 - Installed layout verified on one virtual display. Physical multi-monitor,
   high-DPI and live-session layout behavior still need testing.

@@ -1,7 +1,7 @@
 # Running DEX OS in VMware Workstation / Fusion / Player
 
 Use the development ISO and its matching `.sha256` file. Earlier 0.2 images
-have different digests. The ten-package image is in `dist/graphite/` on the
+have different digests. The R2 image is in `dist/graphite-r2/` on the
 Windows builder or `~/dex-build/next/` after a fresh source build.
 
 ## Quick-start VM settings (Workstation 17+, Fusion 13+, Player 17+)

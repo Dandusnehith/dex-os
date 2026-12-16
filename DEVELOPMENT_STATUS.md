@@ -10,5 +10,6 @@ compares privileged file metadata before assembling an ISO. See
 [build instructions](BUILD_INSTRUCTIONS.md) and [test evidence](TEST_RESULTS.md).
 
 Graphite passed a clean VM installation, password login and ten Wayland app
-startup checks. Ongoing release gates include settings persistence, update
+startup checks. A desktop preference and Calendar event survived reboot.
+Ongoing release gates include update
 and recovery tests, hardware coverage and signed distribution artifacts.
