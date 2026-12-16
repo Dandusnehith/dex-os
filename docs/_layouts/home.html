@@ -1,0 +1,179 @@
+---
+layout: default
+---
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  {% include head.html %}
+</head>
+<body class="home-page">
+  {% include header.html %}
+
+  <main id="main-content" role="main">
+    {% include hero.html %}
+
+    <section class="section section--features" aria-labelledby="features-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="features-heading" class="section-title">Design System</h2>
+          <p class="section-subtitle">Every pixel follows a unified language — no borrowed assets, no inconsistent spacing.</p>
+        </header>
+        <div class="grid grid--6">
+          {% for feature in site.data.design_features %}
+            <article class="feature-card">
+              <div class="feature-icon">{{ feature.icon }}</div>
+              <h3 class="feature-title">{{ feature.title }}</h3>
+              <p class="feature-description">{{ feature.description }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--apps" aria-labelledby="apps-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="apps-heading" class="section-title">First-Party Applications</h2>
+          <p class="section-subtitle">Native C++/Qt 6 applications — no Electron, no web wrappers.</p>
+        </header>
+        <div class="grid grid--3">
+          {% for app in site.data.apps %}
+            <article class="app-card {% if app.status == 'done' %}app-card--done{% elsif app.status == 'wip' %}app-card--wip{% endif %}">
+              <div class="app-icon">{{ app.icon }}</div>
+              <h3 class="app-name">{{ app.name }}</h3>
+              <p class="app-description">{{ app.description }}</p>
+              <span class="app-status">
+                {% if app.status == 'done' %}
+                  <span class="badge badge--done">✅ Implemented</span>
+                {% elsif app.status == 'wip' %}
+                  <span class="badge badge--wip">🚧 In Development</span>
+                {% endif %}
+              </span>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--verified" aria-labelledby="verified-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="verified-heading" class="section-title">Verified Capabilities</h2>
+          <p class="section-subtitle">Development Build 0.2 — independently tested and documented.</p>
+        </header>
+        <ul class="checklist" role="list">
+          {% for item in site.data.verified_items %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--download" aria-labelledby="download-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="download-heading" class="section-title">Download DEX OS 0.2</h2>
+          <p class="section-subtitle">UEFI-only ISO, 5.2 GB, SHA-256 verified.</p>
+        </header>
+        <div class="download-card">
+          <div class="download-info">
+            <h3>DEX OS 0.2 Development ISO</h3>
+            <ul class="download-meta">
+              <li><strong>Size:</strong> 5.2 GB</li>
+              <li><strong>Architecture:</strong> x86_64 (UEFI only)</li>
+              <li><strong>SHA-256:</strong> <code>565102e641a4ba8d132a8a01189c129d933e69a3ca6b0b5ad2196725cee14b7b</code></li>
+              <li><strong>Base:</strong> Ubuntu 26.04.1 LTS</li>
+            </ul>
+          </div>
+          <div class="download-actions">
+            <a href="https://github.com/Dandusnehith/dex-os/releases" class="btn btn--primary btn--large">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+              Download from GitHub Releases
+            </a>
+            <a href="{{ '/build/' | relative_url }}" class="btn btn--secondary btn--large">Build from Source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--quickstart" aria-labelledby="quickstart-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="quickstart-heading" class="section-title">Quick Start</h2>
+        </header>
+        <ol class="steps">
+          <li>
+            <span class="step-number">1</span>
+            <div class="step-content">
+              <h3>Download</h3>
+              <p>Grab the latest <a href="https://github.com/Dandusnehith/dex-os/releases">ISO release</a> (5.2 GB, UEFI-only)</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">2</span>
+            <div class="step-content">
+              <h3>Create VM</h3>
+              <ul>
+                <li>Guest OS: <strong>Ubuntu 64-bit</strong></li>
+                <li>Firmware: <strong>UEFI</strong> (Secure Boot: <strong>DISABLED</strong>)</li>
+                <li>4 vCPU, 4 GB RAM, 2 GB VRAM, 3D acceleration <strong>ON</strong></li>
+                <li>40 GB <strong>NVMe</strong> disk</li>
+                <li>Attach ISO as CD/DVD — <strong>Connect at power on</strong></li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">3</span>
+            <div class="step-content">
+              <h3>Install</h3>
+              <p>Boot → <strong>"Try or Install DEX OS"</strong> → Desktop shortcut <strong>"Install DEX OS"</strong> → Calamares</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">4</span>
+            <div class="step-content">
+              <h3>Boot</h3>
+              <p>Power off → <strong>Disconnect ISO</strong> → Power on → Boots from virtual disk</p>
+            </div>
+          </li>
+        </ol>
+        <div class="step-links">
+          <a href="{{ '/download/' | relative_url }}" class="btn btn--secondary">Full Installation Guide</a>
+          <a href="https://github.com/Dandusnehith/dex-os/blob/main/scripts/qemu-launch-10g.sh" class="btn btn--secondary">QEMU Launch Script</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--build" aria-labelledby="build-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="build-heading" class="section-title">Build from Source</h2>
+        </header>
+        <div class="code-block">
+          <pre><code class="language-bash"># On Ubuntu 26.04 amd64 (WSL2 or bare metal)
+sudo apt-get update
+sudo apt-get install g++ cmake make dpkg-dev qt6-base-dev qt6-declarative-dev \
+  qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-window \
+  qml6-module-qtqml-workerscript qml6-module-qtquick-layouts qml6-module-qtquick-templates \
+  librsvg2-bin curl ubuntu-keyring gpgv squashfs-tools xorriso python3 \
+  qemu-system-x86 qemu-system-gui qemu-utils ovmf cpio
+
+bash scripts/build-desktop.sh      # Compile apps, run CTest
+bash scripts/fetch-media.sh        # Download &amp; verify Kubuntu 26.04.1 ISO
+sudo bash scripts/remaster.sh ~/dex-build  # Assemble DEX ISO</code></pre>
+        </div>
+        <p class="build-outputs">
+          <strong>Outputs:</strong>
+          <code>~/dex-build/dex-os-0.2-amd64.iso</code> (bootable UEFI ISO) •
+          <code>~/dex-build/dex-os-0.2-amd64.iso.sha256</code> (checksum) •
+          <code>~/dex-build/dex-os-0.2-amd64.packages.tsv</code> (full package inventory)
+        </p>
+      </div>
+    </section>
+  </main>
+
+  {% include footer.html %}
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

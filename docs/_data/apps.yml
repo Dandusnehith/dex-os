@@ -1,0 +1,49 @@
+- name: DEX Monitor
+  icon: 📊
+  description: Real-time memory visualization (reads <code>/proc/meminfo</code>)
+  status: done
+
+- name: DEX Files
+  icon: 📁
+  description: Professional file manager — tabs, sidebar, previews, search, bookmarks
+  status: done
+
+- name: DEX Settings
+  icon: ⚙️
+  description: Complete system configuration — display, network, sound, power, accounts, privacy
+  status: wip
+
+- name: DEX Terminal
+  icon: 💻
+  description: Tabbed terminal, profiles, keyboard shortcuts, GPU-accelerated rendering
+  status: done
+
+- name: DEX Store
+  icon: 🏪
+  description: Application discovery, install, update, remove — Flatpak + APT backend
+  status: wip
+
+- name: DEX Calendar
+  icon: 📅
+  description: Local event management, CalDAV sync, desktop integration
+  status: wip
+
+- name: DEX Text
+  icon: 📝
+  description: Syntax-highlighted editor, tabs, search, Git integration
+  status: wip
+
+- name: DEX Screenshot
+  icon: 📸
+  description: Region/window/screen capture, annotation, instant share
+  status: wip
+
+- name: DEX Archive
+  icon: 📦
+  description: Browse, extract, create archives — 7z, zip, tar, rar support
+  status: wip
+
+- name: DEX Clipboard
+  icon: 📋
+  description: History with privacy controls, search, pinning, cross-device sync
+  status: wip

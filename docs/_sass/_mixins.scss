@@ -1,0 +1,350 @@
+// DEX Design System Mixins
+// =========================
+
+@use "sass:color";
+@use "sass:map";
+
+// Media query helpers
+@mixin mq($breakpoint) {
+  @if map-has-key(($bp-sm: 640px, $bp-md: 768px, $bp-lg: 1024px, $bp-xl: 1280px, $bp-2xl: 1536px), $breakpoint) {
+    @media (min-width: map-get(($bp-sm: 640px, $bp-md: 768px, $bp-lg: 1024px, $bp-xl: 1280px, $bp-2xl: 1536px), $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint: #{$breakpoint}";
+  }
+}
+
+@mixin mq-max($breakpoint) {
+  @if map-has-key(($bp-sm: 640px, $bp-md: 768px, $bp-lg: 1024px, $bp-xl: 1280px, $bp-2xl: 1536px), $breakpoint) {
+    @media (max-width: map-get(($bp-sm: 640px, $bp-md: 768px, $bp-lg: 1024px, $bp-xl: 1280px, $bp-2xl: 1536px), $breakpoint) - 1px) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint: #{$breakpoint}";
+  }
+}
+
+// Flexbox helpers
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-center-column {
+  @include flex-column;
+  align-items: center;
+  justify-content: center;
+}
+
+// Grid helpers
+@mixin grid($columns, $gap: $space-md) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+
+  @include mq($bp-md) {
+    grid-template-columns: repeat(min($columns, 2), 1fr);
+  }
+
+  @include mq($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@mixin grid-auto($min-width, $gap: $space-md) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+// Typography helpers
+@mixin text-balance {
+  text-wrap: balance;
+}
+
+@mixin text-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin heading-base {
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+  color: $color-silver;
+}
+
+@mixin body-text {
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  color: $color-text;
+}
+
+// Button variants
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-sm;
+  padding: $space-sm $space-lg;
+  border-radius: $radius-md;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-normal;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin btn-primary {
+  @include btn-base;
+  background: $color-accent;
+  color: $color-graphite;
+
+  &:hover:not(:disabled) {
+    background: color.adjust($color-accent, $lightness: -10%);
+    color: $color-graphite;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(133, 186, 255, 0.3);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+@mixin btn-secondary {
+  @include btn-base;
+  background: $color-card;
+  color: $color-silver;
+  border: 1px solid $color-border;
+
+  &:hover:not(:disabled) {
+    background: $color-card-hover;
+    border-color: $color-accent;
+    color: $color-accent;
+  }
+}
+
+@mixin btn-ghost {
+  @include btn-base;
+  background: transparent;
+  color: $color-text-muted;
+
+  &:hover:not(:disabled) {
+    background: rgba(133, 186, 255, 0.1);
+    color: $color-accent;
+  }
+}
+
+// Card base
+@mixin card-base {
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  transition: all $transition-normal;
+
+  &:hover {
+    border-color: $color-accent;
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+// Input base
+@mixin input-base {
+  width: 100%;
+  padding: $space-sm $space-md;
+  background: $color-graphite;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  color: $color-text;
+  font-size: $font-size-base;
+  font-family: inherit;
+  transition: all $transition-fast;
+
+  &::placeholder {
+    color: $color-text-muted;
+  }
+
+  &:hover {
+    border-color: $color-accent-dark;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-accent;
+    box-shadow: 0 0 0 3px rgba(133, 186, 255, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Container
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin: 0 auto;
+  padding: 0 $container-padding;
+}
+
+// Section spacing
+@mixin section {
+  padding: $space-3xl 0;
+
+  @include mq($bp-md) {
+    padding: $space-2xl 0;
+  }
+}
+
+// Visually hidden (accessibility)
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Focus ring
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+// Glassmorphism (subtle, DEX-style)
+@mixin glass {
+  background: rgba(23, 35, 50, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(133, 186, 255, 0.15);
+}
+
+// Gradient text
+@mixin gradient-text($from: $color-silver, $to: $color-accent) {
+  background: linear-gradient(90deg, $from, $to);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Scrollbar styling
+@mixin scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: $color-accent $color-graphite;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $color-graphite;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $color-accent;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: $color-accent-light;
+  }
+}
+
+// Animation keyframes
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+// Animation mixins
+@mixin animate-fade-in($duration: 300ms, $delay: 0, $easing: ease-out) {
+  animation: fade-in $duration $easing $delay both;
+}
+
+@mixin animate-slide-up($duration: 400ms, $delay: 0, $easing: ease-out) {
+  animation: slide-up $duration $easing $delay both;
+}
+
+@mixin animate-scale-in($duration: 250ms, $delay: 0, $easing: ease-out) {
+  animation: scale-in $duration $easing $delay both;
+}

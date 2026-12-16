@@ -1,0 +1,64 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg class="logo-mark" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+          <rect fill="#172332" width="64" height="64" rx="8"/>
+          <path fill="#e5edf5" fill-rule="evenodd" d="M12 13h21l19 19-19 19H12l8-10V23zm16 10v18h3l9-9-9-9z"/>
+          <path fill="#85baff" d="m44 13 12 12v-8l-4-4z"/>
+        </svg>
+        <p class="footer-tagline">Premium minimalist Linux desktop OS</p>
+        <p class="footer-subtitle">Ubuntu 26.04 LTS · Plasma 6/Wayland · Qt 6</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <div class="footer-section">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="{{ '/download/' | relative_url }}">Download ISO</a></li>
+            <li><a href="{{ '/build/' | relative_url }}">Build from Source</a></li>
+            <li><a href="{{ '/apps/' | relative_url }}">Applications</a></li>
+            <li><a href="https://github.com/Dandusnehith/dex-os/releases">Releases</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="{{ '/build/' | relative_url }}">Build Instructions</a></li>
+            <li><a href="https://github.com/Dandusnehith/dex-os/blob/main/INSTALLATION.md">Installation Guide</a></li>
+            <li><a href="https://github.com/Dandusnehith/dex-os/blob/main/ARCHITECTURE.md">Architecture</a></li>
+            <li><a href="https://github.com/Dandusnehith/dex-os/blob/main/SECURITY.md">Security Model</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/Dandusnehith/dex-os/issues">Issues &amp; Bugs</a></li>
+            <li><a href="https://github.com/Dandusnehith/dex-os/discussions">Discussions</a></li>
+            <li><a href="https://github.com/Dandusnehith/dex-os/blob/main/CONTRIBUTING.md">Contributing</a></li>
+            <li><a href="https://github.com/Dandusnehith/dex-os/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Links</h4>
+          <ul>
+            <li><a href="https://github.com/Dandusnehith/dex-os">GitHub Repository</a></li>
+            <li><a href="https://github.com/Dandusnehith/dex-os/releases">Releases</a></li>
+            <li><a href="https://github.com/Dandusnehith/dex-os/actions">CI/CD</a></li>
+            <li><a href="https://github.com/Dandusnehith/dex-os/issues">Issue Tracker</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">
+        &copy; {{ site.time | date: '%Y' }} DS_DEX_DEV Studios.
+        Code: <a href="https://github.com/Dandusnehith/dex-os/blob/main/LICENSE">GPL-3.0-or-later</a> · Artwork: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA-4.0</a>
+      </p>
+      <p class="credits">
+        Creator: Dandusnehith · Studio: DS_DEX_DEV Studios · Upstream: Ubuntu, KDE Plasma, Qt, Calamares, GRUB, systemd
+      </p>
+    </div>
+  </div>
+</footer>

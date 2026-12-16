@@ -1,10 +1,79 @@
 title: DEX OS
 description: Premium minimalist Linux desktop OS — Ubuntu 26.04 LTS, Plasma 6/Wayland, Qt 6, original DEX Design System
-theme: minima
+url: "https://dandusnehith.github.io"
+baseurl: "/dex-os"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+# Plugins
 plugins:
   - jekyll-relative-links
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Collections
+collections:
+  docs:
+    output: true
+    permalink: /:collection/:path/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"
+  - scope:
+      path: ""
+      type: "docs"
+    values:
+      layout: "page"
+
+# Exclude from processing
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .git
+  - .github
+  - scripts
+  - CMakeLists.txt
+  - *.cmake
+  - README.md
+  - LICENSE
+
+# Relative links
 relative_links:
   enabled: true
   collections: true
-markdown: kramdown
-highlighter: rouge
+
+# SEO
+author: DS_DEX_DEV Studios
+social:
+  name: DEX OS
+  links:
+    - https://github.com/Dandusnehith/dex-os
+
+# Build settings
+sass:
+  sass_dir: _sass
+  style: compressed
+
+# Compression
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  startings: []
+  blanklines: false
+  profile: false
