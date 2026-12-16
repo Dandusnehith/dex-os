@@ -15,6 +15,23 @@
   DEX Plymouth mark and spinner, live desktop, dock, new icons and installer.
   The first integration build still opened Welcome Center; the Graphite build
   did not. The graphical GRUB theme did not appear on this UEFI VM.
+- Calamares completed a full installation on a new 40 GiB virtio disk, GPT
+  with 300 MiB EFI and ext4 `dex_root`. Optical drive confirmed empty by QMP.
+  SDDM displayed Strata and accepted password login with autologin disabled.
+  `findmnt` returned `/dev/vda2`; `XDG_SESSION_TYPE` was `wayland`.
+- All ten `/usr/bin/dex-* --smoke-test` runs exited 0 in the installed
+  session. No failed system units, no `dpkg --audit` output and the virtual
+  Ethernet interface was connected. One boot measured 2.919 s kernel and
+  10.145 s userspace. The VM emitted EGL DRI2 warnings; this is not a GPU
+  benchmark.
+- Interactive checks: Terminal ran Bash, Monitor displayed memory usage,
+  Screenshot captured and previewed the desktop, Settings opened display
+  controls and Store opened the installed software view. Files showed the
+  home directory and opened a second tab, but the Places sidebar was empty.
+- [Installer](docs/assets/images/graphite-installer.png) ·
+  [Completion](docs/assets/images/graphite-installed.png) ·
+  [Login](docs/assets/images/graphite-login.png) ·
+  [Installed app checks](docs/assets/images/graphite-runtime.png)
 
 ## Historical builds
 

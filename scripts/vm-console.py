@@ -42,7 +42,9 @@ if __name__ == "__main__":
             if args.type is not None:
                 keys = {" ": "spc", "-": "minus", "/": "slash", ".": "dot",
                         ";": "semicolon", "_": "shift-minus", ":": "shift-semicolon",
-                        "=": "equal", "|": "shift-backslash", "$": "shift-4"}
+                        "=": "equal", "|": "shift-backslash", "$": "shift-4",
+                        "*": "shift-8", "?": "shift-slash", "&": "shift-7",
+                        ">": "shift-dot", "<": "shift-comma"}
                 for char in args.type:
                     if char.isascii() and char.isalnum():
                         key = ("shift-" if char.isupper() else "") + char.lower()

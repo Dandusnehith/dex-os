@@ -2,6 +2,7 @@
 #include <KDirOperator>
 #include <KFileItem>
 #include <KFilePlacesView>
+#include <KFilePlacesModel>
 
 void Window::setup() {
     resize(1000, 640);
@@ -16,6 +17,7 @@ void Window::setup() {
         auto split = new QSplitter;
         layout->addWidget(split);
         auto places = new KFilePlacesView(split);
+        places->setModel(new KFilePlacesModel(places));
         auto dir = new KDirOperator(url, split);
         split->setStretchFactor(1, 1);
         split->setSizes({180, 700});

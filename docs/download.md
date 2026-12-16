@@ -22,4 +22,9 @@ certutil -hashfile dex-os-0.2-amd64.iso SHA256</code></pre>
   <p>Attach the ISO, boot with UEFI and Secure Boot off, then choose <strong>Try or Install DEX OS</strong>. Use the installer on the desktop to install to the blank virtual disk. Disconnect the ISO before starting the installed system.</p>
   <a href="https://github.com/Dandusnehith/dex-os/blob/main/VMWARE_INSTALL.md">VMware instructions</a> ·
   <a href="https://github.com/Dandusnehith/dex-os/blob/main/TEST_RESULTS.md">Test results</a>
+  <h2>Installation preview</h2>
+  <div class="grid grid--2">
+    <figure><img src="{{ '/assets/images/graphite-installer.png' | relative_url }}" alt="DEX installer welcome page"><figcaption>Live installer</figcaption></figure>
+    <figure><img src="{{ '/assets/images/graphite-login.png' | relative_url }}" alt="Password sign-in over the Strata wallpaper"><figcaption>Installed system sign-in</figcaption></figure>
+  </div>
 </section>

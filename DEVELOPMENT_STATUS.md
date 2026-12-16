@@ -9,5 +9,6 @@ packages, checks their linked libraries and the new-user profile, then
 compares privileged file metadata before assembling an ISO. See
 [build instructions](BUILD_INSTRUCTIONS.md) and [test evidence](TEST_RESULTS.md).
 
-Release gates include installed system testing, settings persistence, update
+Graphite passed a clean VM installation, password login and ten Wayland app
+startup checks. Ongoing release gates include settings persistence, update
 and recovery tests, hardware coverage and signed distribution artifacts.

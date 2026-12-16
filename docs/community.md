@@ -3,6 +3,7 @@ layout: default
 title: Community — DEX OS
 description: Join the DEX OS community — contribute, discuss, report issues, and help shape the future of the OS
 body_class: community-page
+permalink: /community/
 ---
 
 <div class="container">

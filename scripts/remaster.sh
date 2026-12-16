@@ -47,7 +47,7 @@ cp "$repo/branding/grub-theme.txt" dex/theme.txt
 rsvg-convert -w 88 -h 88 "$repo/design/dex.svg" -o dex/mark.png
 echo '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#254773"/></svg>' |
     rsvg-convert -o dex/selected_c.png
-sed -i '/^loadfont unicode/a insmod png\ninsmod gfxmenu\nset theme=($root)/boot/grub/dex/theme.txt\nexport theme' grub.cfg
+sed -i '/^loadfont unicode/a insmod all_video\ninsmod gfxterm\ninsmod png\ninsmod gfxmenu\nset gfxmode=auto\nterminal_output gfxterm\nset theme=($root)/boot/grub/dex/theme.txt\nexport theme' grub.cfg
 printf 'DEX OS 0.2 Development amd64\n' > disk-info
 
 # Rebuild squashfs
