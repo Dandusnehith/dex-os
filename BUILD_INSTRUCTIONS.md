@@ -7,15 +7,24 @@ come from the signed Ubuntu archive; exact package versions are not locked yet.
 ```sh
 sudo apt-get update
 sudo apt-get install g++ cmake make dpkg-dev qt6-base-dev qt6-declarative-dev \
+  libkf6kio-dev libkf6parts-dev libkf6archive-dev konsole-kpart fakeroot cpio \
   qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-window \
   qml6-module-qtqml-workerscript qml6-module-qtquick-layouts qml6-module-qtquick-templates \
   librsvg2-bin curl ubuntu-keyring gpgv squashfs-tools xorriso python3 \
   qemu-system-x86 qemu-system-gui qemu-utils ovmf
 bash scripts/build-desktop.sh
 bash scripts/fetch-media.sh
-sudo bash scripts/remaster.sh "$HOME/dex-build"
-bash scripts/live-vm.sh "$HOME/dex-build/dex-os-development-amd64.iso"
+bash scripts/remaster.sh "$HOME/dex-build"
+bash scripts/verify-iso.sh "$HOME/dex-build/next/dex-os-0.2-amd64.iso"
+bash scripts/live-vm.sh "$HOME/dex-build/next/dex-os-0.2-amd64.iso"
 ```
+
+`build-desktop.sh` uses `next/build-<name>` per Release project. For one
+project use `bash scripts/build-desktop.sh terminal` (or `desktop` for Monitor).
+Read `build.log` in that project's directory for configure, CTest and packaging
+output. All ten packages in `next/packages/` are required for remastering.
+The unprivileged image build needs user namespaces and fakeroot. On a builder
+with user namespaces disabled, run only the remaster step with sudo.
 
 The build leaves staging data in a newly named `remaster.*` directory for
 diagnostics. The VM command attaches the ISO and private firmware variables
@@ -34,8 +43,8 @@ source ISO can be reverified and used again. For installed VM tests, take
 a powered-off snapshot before updates; revert that VM snapshot if startup
 fails. Bare-metal recovery and dual-boot procedures are not validated.
 
-The development artifact inventory in `dist/dex-os-development-amd64.packages.tsv`
-lists every installed dpkg package in the live rootfs, with version and
-architecture (2,282 entries for the first image). This captures the built
+The `dex-os-0.2-amd64.packages.tsv` inventory alongside the ISO lists every
+installed dpkg package in the live rootfs, with version and architecture
+(2,293 entries for Graphite). This captures the built
 package set; reproducing every byte also requires locking build timestamps,
 repository snapshots and image-tool versions.

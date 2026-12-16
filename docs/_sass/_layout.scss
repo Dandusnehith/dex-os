@@ -26,7 +26,7 @@
   &--5 { grid-template-columns: repeat(5, 1fr); }
   &--6 { grid-template-columns: repeat(6, 1fr); }
 
-  @include mq($bp-lg) {
+  @include mq-max($bp-lg) {
     &--4,
     &--5,
     &--6 {
@@ -34,7 +34,7 @@
     }
   }
 
-  @include mq($bp-md) {
+  @include mq-max($bp-md) {
     &--3,
     &--4,
     &--5,
@@ -43,7 +43,7 @@
     }
   }
 
-  @include mq($bp-sm) {
+  @include mq-max($bp-sm) {
     &--2,
     &--3,
     &--4,
@@ -474,11 +474,8 @@
 }
 
 .hero-visual {
-  display: none;
-
-  @include mq($bp-lg) {
-    display: block;
-  }
+  min-width: 0;
+  img { display: block; width: 100%; height: auto; }
 }
 
 .device-frame {

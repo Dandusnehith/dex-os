@@ -1,49 +1,30 @@
 - name: DEX Monitor
-  icon: 📊
-  description: Real-time memory visualization (reads <code>/proc/meminfo</code>)
-  status: done
-
+  icon: "◴"
+  description: Live memory usage and a two-minute history.
 - name: DEX Files
-  icon: 📁
-  description: Professional file manager — tabs, sidebar, previews, search, bookmarks
-  status: done
-
-- name: DEX Settings
-  icon: ⚙️
-  description: Complete system configuration — display, network, sound, power, accounts, privacy
-  status: wip
-
+  icon: "▤"
+  description: Browse folders and places in tabs and filter file names.
 - name: DEX Terminal
-  icon: 💻
-  description: Tabbed terminal, profiles, keyboard shortcuts, GPU-accelerated rendering
-  status: done
-
+  icon: ">_"
+  description: Interactive shell tabs using the Konsole terminal component.
+- name: DEX Settings
+  icon: "⚙"
+  description: Find and open desktop configuration modules.
 - name: DEX Store
-  icon: 🏪
-  description: Application discovery, install, update, remove — Flatpak + APT backend
-  status: wip
-
+  icon: "◫"
+  description: Search for software and manage updates through Discover.
 - name: DEX Calendar
-  icon: 📅
-  description: Local event management, CalDAV sync, desktop integration
-  status: wip
-
+  icon: "▦"
+  description: Add and remove local events by date and time.
 - name: DEX Text
-  icon: 📝
-  description: Syntax-highlighted editor, tabs, search, Git integration
-  status: wip
-
+  icon: "Aa"
+  description: Open, search and save UTF-8 text documents.
 - name: DEX Screenshot
-  icon: 📸
-  description: Region/window/screen capture, annotation, instant share
-  status: wip
-
+  icon: "⌗"
+  description: Capture a screen, window or region, then preview, copy or save it.
 - name: DEX Archive
-  icon: 📦
-  description: Browse, extract, create archives — 7z, zip, tar, rar support
-  status: wip
-
+  icon: "▣"
+  description: Create and browse ZIP archives and extract with Ark.
 - name: DEX Clipboard
-  icon: 📋
-  description: History with privacy controls, search, pinning, cross-device sync
-  status: wip
+  icon: "▥"
+  description: Opt in to a searchable text history for the current session.

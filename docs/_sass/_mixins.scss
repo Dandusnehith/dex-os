@@ -3,6 +3,7 @@
 
 @use "sass:color";
 @use "sass:map";
+@use "variables" as *;
 
 // Media query helpers
 @mixin mq($breakpoint) {
@@ -55,11 +56,11 @@
   grid-template-columns: repeat($columns, 1fr);
   gap: $gap;
 
-  @include mq($bp-md) {
+  @include mq-max($bp-md) {
     grid-template-columns: repeat(min($columns, 2), 1fr);
   }
 
-  @include mq($bp-sm) {
+  @include mq-max($bp-sm) {
     grid-template-columns: 1fr;
   }
 }

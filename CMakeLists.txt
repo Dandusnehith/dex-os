@@ -4,8 +4,7 @@ project(DexDesktop VERSION 0.2.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick Core DBus Widgets Gui)
-find_package(KF6 REQUIRED COMPONENTS CoreAddons I18n ConfigWidgets ItemViews WidgetsAddons FileMetaData KIOCore KIOWidgets)
+find_package(Qt6 REQUIRED COMPONENTS Quick)
 
 qt_standard_project_setup()
 
@@ -13,33 +12,6 @@ qt_standard_project_setup()
 add_executable(dex-monitor monitor/main.cpp monitor/memory.h)
 qt_add_resources(dex-monitor ui PREFIX "/" FILES monitor/Main.qml)
 target_link_libraries(dex-monitor PRIVATE Qt6::Quick)
-
-# Dex Files
-add_subdirectory(files)
-
-# Dex Settings
-add_subdirectory(settings)
-
-# Dex Terminal
-add_subdirectory(terminal)
-
-# Dex Store
-add_subdirectory(store)
-
-# Dex Calendar
-add_subdirectory(calendar)
-
-# Dex Text
-add_subdirectory(text)
-
-# Dex Screenshot
-add_subdirectory(screenshot)
-
-# Dex Archive
-add_subdirectory(archive)
-
-# Dex Clipboard
-add_subdirectory(clipboard)
 
 enable_testing()
 add_executable(memory-test monitor/test.cpp)
@@ -69,5 +41,5 @@ set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "DEX desktop profile, artwork and native a
 set(CPACK_PACKAGING_INSTALL_PREFIX /usr)
 set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
-set(CPACK_DEBIAN_PACKAGE_DEPENDS "plasma-desktop, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-window, qml6-module-qtquick-templates, qml6-module-qtqml-workerscript, kio, kio-extras, kio-fuse")
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "plasma-desktop, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-window, qml6-module-qtquick-templates, qml6-module-qtqml-workerscript")
 include(CPack)

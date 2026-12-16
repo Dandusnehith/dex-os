@@ -9,3 +9,6 @@ name=default
 
 [Wallpaper]
 Image=DexStrata
+
+[KSplash]
+Theme=studio.dsdex.desktop

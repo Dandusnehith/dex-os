@@ -1,5 +1,23 @@
 # Verification log
 
+## DEX OS 0.2 Graphite — ten-package image
+
+- ISO: `dist/graphite/dex-os-0.2-amd64.iso`, 5,230,952,448 bytes.
+  SHA-256: `5ca7f580a278dd9d01ec636cfd8c144d18bf130abb4873d49ae9c7fa83bcf008`.
+- Built in Ubuntu 26.04 WSL2 without host root using fakeroot and a user
+  namespace. Package triggers processed. All 2,293 packages reported installed,
+  including all ten DEX packages at version 0.2.0.
+- `scripts/verify-iso.sh` passed after extracting the completed image: SHA-256,
+  media MD5 list, BIOS and UEFI El Torito entries, boot overlay, DEX metadata,
+  Calamares branding, desktop defaults, ten package records and executables.
+  Privileged file metadata and security capabilities matched the upstream base.
+- QEMU/KVM, OVMF, 4 vCPUs, 4 GiB RAM: DEX menu entries in GRUB's text menu,
+  DEX Plymouth mark and spinner, live desktop, dock, new icons and installer.
+  The first integration build still opened Welcome Center; the Graphite build
+  did not. The graphical GRUB theme did not appear on this UEFI VM.
+
+## Historical builds
+
 - Host inspection: Windows; Ubuntu 26.04.1 WSL2, x86_64, ext4 build volume,
   16 virtual CPUs, `/dev/kvm` present. KVM device access verified.
 - Upstream media inventory: release lists a 5,072,990,208-byte amd64 ISO and
@@ -61,18 +79,18 @@
 
 ## Native application test results
 
-| Application | Build | CTest | Runtime (WSL2) | Notes |
-|-------------|-------|-------|----------------|-------|
-| dex-monitor | ✅ | 2/2 pass | ✅ QML loads, reads /proc/meminfo | Memory visualization works |
-| dex-files | ✅ | pending | ⏳ QML loads | Full C++ backend implemented |
-| dex-settings | ✅ | pending | ⏳ QML loads | Appearance page works |
-| dex-terminal | ✅ | pending | ⏳ QML loads | Full PTY backend implemented |
-| dex-store | ✅ | pending | ⏳ QML loads | Flatpak/Apt backends stubbed |
-| dex-calendar | ✅ | pending | ⏳ QML loads | Event model implemented |
-| dex-text | ✅ | pending | ⏳ QML loads | SyntaxHighlighter implemented |
-| dex-screenshot | ✅ | pending | ⏳ QML loads | Annotation engine stubbed |
-| dex-archive | ✅ | pending | ⏳ QML loads | Compression worker stubbed |
-| dex-clipboard | ✅ | pending | ⏳ QML loads | History model implemented |
+Ubuntu 26.04 WSL2, GCC 15.2, Release, separate build trees:
+
+- `dex-desktop` (Monitor): memory accounting and offscreen QML startup passed.
+- Files, Terminal, Settings, Store, Calendar, Text, Screenshot, Archive and
+  Clipboard: nine offscreen Qt Widgets startup tests passed. Terminal loaded
+  the Konsole part from the extracted runtime using a local KF6 development
+  prefix. These checks exercise startup, not every interactive workflow.
+- CPack created ten amd64 packages at version 0.2.0. `dpkg-deb -I` and `-c`
+  succeeded on each, and the expected executable was present under `/usr/bin`.
+- Three Qt workflow tests passed: UTF-8 file edit/save, leap-day event persistence
+  across Calendar restarts, and opt-in clipboard history with password-hint
+  exclusion, deduplication and search. Total: 14 tests passed.
 
 ## VMware Workstation verification
 
@@ -97,7 +115,5 @@
   high-DPI and live-session layout behavior still need testing.
 - Default VM installation passed. No OEM driver, Secure Boot, upgrade,
   encryption, manual partitioning or physical performance qualification.
-- First-party app suite incomplete (only Monitor works end-to-end).
-- Installer, boot splash, and some desktop shortcuts still show upstream branding.
-- No Secure Boot, OEM driver, upgrade, or physical performance qualification.
+- Upstream configuration tools and About dialogs may show their own identities.
 - Package versions not pinned — build reproducibility not guaranteed.

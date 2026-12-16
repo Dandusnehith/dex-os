@@ -1,15 +1,13 @@
 # DEX OS development image — VM installation
 
-This guide applies to `dist/dex-os-development-amd64.iso`, SHA-256
-`75283684e6df5e5b32d8e4b570f1ed4f6b95e128e895abc399ac74bf63503880`.
-On Windows, check the file with `Get-FileHash dist/dex-os-development-amd64.iso`.
+Check `Get-FileHash dist/graphite/dex-os-0.2-amd64.iso` against the `.sha256`
+file that accompanies the same build.
 
 1. Use a disposable amd64 UEFI VM. The tested geometry is Q35, 4 virtual
    CPUs, 4096 MiB RAM, virtio graphics, one empty 40 GiB virtio disk and the
    development ISO attached as a DVD. The firmware uses private OVMF variables.
-2. At GRUB choose **Try or Install DEX OS**. The live chooser still says
-   **Kubuntu**. Choose **Try Kubuntu** for a live desktop or **Install Kubuntu**
-   for the graphical Calamares installer.
+2. At GRUB choose **Try or Install DEX OS**. When the live desktop appears,
+   open **Install DEX OS** to start Calamares.
 3. Choose language, timezone, keyboard and installation options. On the
    partition page, check the selected device. In the documented VM it is
    **vda – 40.00 GiB (/dev/vda)**. Use **Erase disk** only on that blank

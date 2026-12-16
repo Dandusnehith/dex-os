@@ -1,6 +1,3 @@
----
-layout: default
----
 <!DOCTYPE html>
 <html lang="en" class="no-js">
 <head>
@@ -38,17 +35,10 @@ layout: default
         </header>
         <div class="grid grid--3">
           {% for app in site.data.apps %}
-            <article class="app-card {% if app.status == 'done' %}app-card--done{% elsif app.status == 'wip' %}app-card--wip{% endif %}">
+            <article class="app-card">
               <div class="app-icon">{{ app.icon }}</div>
               <h3 class="app-name">{{ app.name }}</h3>
               <p class="app-description">{{ app.description }}</p>
-              <span class="app-status">
-                {% if app.status == 'done' %}
-                  <span class="badge badge--done">✅ Implemented</span>
-                {% elsif app.status == 'wip' %}
-                  <span class="badge badge--wip">🚧 In Development</span>
-                {% endif %}
-              </span>
             </article>
           {% endfor %}
         </div>
@@ -59,7 +49,7 @@ layout: default
       <div class="container">
         <header class="section-header">
           <h2 id="verified-heading" class="section-title">Verified Capabilities</h2>
-          <p class="section-subtitle">Development Build 0.2 — independently tested and documented.</p>
+          <p class="section-subtitle">Development build 0.2 — see the verification log for individual image results.</p>
         </header>
         <ul class="checklist" role="list">
           {% for item in site.data.verified_items %}
@@ -73,7 +63,7 @@ layout: default
       <div class="container">
         <header class="section-header">
           <h2 id="download-heading" class="section-title">Download DEX OS 0.2</h2>
-          <p class="section-subtitle">UEFI-only ISO, 5.2 GB, SHA-256 verified.</p>
+          <p class="section-subtitle">Development media for UEFI virtual machines.</p>
         </header>
         <div class="download-card">
           <div class="download-info">
@@ -81,14 +71,14 @@ layout: default
             <ul class="download-meta">
               <li><strong>Size:</strong> 5.2 GB</li>
               <li><strong>Architecture:</strong> x86_64 (UEFI only)</li>
-              <li><strong>SHA-256:</strong> <code>565102e641a4ba8d132a8a01189c129d933e69a3ca6b0b5ad2196725cee14b7b</code></li>
+              <li><strong>SHA-256:</strong> Check against the file supplied with your build.</li>
               <li><strong>Base:</strong> Ubuntu 26.04.1 LTS</li>
             </ul>
           </div>
           <div class="download-actions">
-            <a href="https://github.com/Dandusnehith/dex-os/releases" class="btn btn--primary btn--large">
+            <a href="{{ '/download/' | relative_url }}" class="btn btn--primary btn--large">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-              Download from GitHub Releases
+              Get the image
             </a>
             <a href="{{ '/build/' | relative_url }}" class="btn btn--secondary btn--large">Build from Source</a>
           </div>
@@ -106,7 +96,7 @@ layout: default
             <span class="step-number">1</span>
             <div class="step-content">
               <h3>Download</h3>
-              <p>Grab the latest <a href="https://github.com/Dandusnehith/dex-os/releases">ISO release</a> (5.2 GB, UEFI-only)</p>
+              <p>Follow the <a href="{{ '/download/' | relative_url }}">image and checksum instructions</a>.</p>
             </div>
           </li>
           <li>
@@ -153,6 +143,7 @@ layout: default
           <pre><code class="language-bash"># On Ubuntu 26.04 amd64 (WSL2 or bare metal)
 sudo apt-get update
 sudo apt-get install g++ cmake make dpkg-dev qt6-base-dev qt6-declarative-dev \
+  libkf6kio-dev libkf6parts-dev libkf6archive-dev konsole-kpart fakeroot \
   qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-window \
   qml6-module-qtqml-workerscript qml6-module-qtquick-layouts qml6-module-qtquick-templates \
   librsvg2-bin curl ubuntu-keyring gpgv squashfs-tools xorriso python3 \
@@ -160,13 +151,11 @@ sudo apt-get install g++ cmake make dpkg-dev qt6-base-dev qt6-declarative-dev \
 
 bash scripts/build-desktop.sh      # Compile apps, run CTest
 bash scripts/fetch-media.sh        # Download &amp; verify Kubuntu 26.04.1 ISO
-sudo bash scripts/remaster.sh ~/dex-build  # Assemble DEX ISO</code></pre>
+bash scripts/remaster.sh ~/dex-build  # Assemble DEX ISO</code></pre>
         </div>
         <p class="build-outputs">
           <strong>Outputs:</strong>
-          <code>~/dex-build/dex-os-0.2-amd64.iso</code> (bootable UEFI ISO) •
-          <code>~/dex-build/dex-os-0.2-amd64.iso.sha256</code> (checksum) •
-          <code>~/dex-build/dex-os-0.2-amd64.packages.tsv</code> (full package inventory)
+          <code>~/dex-build/next/dex-os-0.2-amd64.iso</code> plus SHA-256 checksum and package inventory
         </p>
       </div>
     </section>

@@ -129,7 +129,7 @@ h4 { font-size: $font-size-2xl; }
 h5 { font-size: $font-size-xl; }
 h6 { font-size: $font-size-lg; }
 
-@include mq($bp-md) {
+@include mq-max($bp-md) {
   h1 { font-size: $font-size-4xl; }
   h2 { font-size: $font-size-3xl; }
   h3 { font-size: $font-size-2xl; }

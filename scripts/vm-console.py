@@ -2,6 +2,7 @@
 import argparse
 import json
 import socket
+import time
 from pathlib import Path
 
 
@@ -24,6 +25,8 @@ def request(stream, command, **arguments):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--capture", type=Path, help="Capture the framebuffer as PNG after the action")
+    parser.add_argument("--settle", type=float, default=0.5, help="UI transition time before capture")
     commands = parser.add_mutually_exclusive_group(required=True)
     commands.add_argument("command", nargs="?", help="e.g. 'info status' or 'sendkey ret'")
     commands.add_argument("--click", nargs=4, type=int, metavar=("X", "Y", "WIDTH", "HEIGHT"))
@@ -63,5 +66,8 @@ if __name__ == "__main__":
                     request(stream, "input-send-event", events=[
                         {"type": "btn", "data": {"button": "left", "down": down}}
                     ])
-            else:
+            elif args.command:
                 print(request(stream, "human-monitor-command", **{"command-line": args.command}))
+            if args.capture:
+                time.sleep(args.settle)
+                request(stream, "screendump", filename=str(args.capture.resolve()), format="png")

@@ -1,11 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
   <defs>
-    <linearGradient id="slate" x2=".85" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#394b64"/><stop offset=".48" stop-color="#202d41"/><stop offset="1" stop-color="#101720"/>
+    <radialGradient id="sky" cx=".69" cy=".38" r=".8">
+      <stop stop-color="#4370ac"/><stop offset=".48" stop-color="#1a3054"/><stop offset="1" stop-color="#090e1c"/>
+    </radialGradient>
+    <linearGradient id="ridge" x1=".1" y1=".62" x2=".95" y2=".28">
+      <stop stop-color="#142442"/><stop offset=".38" stop-color="#366dd0"/><stop offset=".64" stop-color="#77ddfa"/><stop offset="1" stop-color="#656fe8"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".3" y1=".2" x2=".47" y2=".8">
+      <stop stop-color="#5a94ff"/><stop offset=".37" stop-color="#244ba3"/><stop offset="1" stop-color="#0a152e"/>
+    </linearGradient>
+    <linearGradient id="veil" x1=".26" y1=".59" x2=".86" y2=".42">
+      <stop stop-color="#0a1021"/><stop offset=".5" stop-color="#18295d"/><stop offset=".84" stop-color="#5351ad"/><stop offset="1" stop-color="#9582ef"/>
+    </linearGradient>
+    <linearGradient id="night" x2=".16" y2="1">
+      <stop stop-color="#323d83"/><stop offset=".5" stop-color="#17254b"/><stop offset="1" stop-color="#080f1f"/>
     </linearGradient>
   </defs>
-  <path fill="#0e1219" d="M0 0h3840v2160H0z"/>
-  <path fill="url(#slate)" d="M0 0h3840v510C2610 320 1920 1760 0 1550z"/>
-  <path fill="none" stroke="#71859c" stroke-width="3" d="M0 1550C1920 1760 2610 320 3840 510"/>
-  <path fill="#182432" d="M960 2160c1170-160 1720-1390 2880-1370v1370z"/>
+  <rect width="3840" height="2160" fill="url(#sky)"/>
+  <path fill="url(#ridge)" d="M0 1470C1580 1980 1770 150 2960 405S3490 870 3840 660V2160H0Z"/>
+  <path fill="url(#fold)" d="M0 1470C1620 1970 2010 80 3090 538S3580 1030 3840 800V2160H0Z"/>
+  <path fill="url(#veil)" d="M0 1140C1560 1070 1680 2350 2880 1130Q3390 590 3840 425V2160H0Z"/>
+  <path fill="url(#night)" d="M0 1140C1540 1090 1650 2510 3010 1190Q3500 712 3840 650V2160H0Z"/>
+  <path fill="#0b1329" opacity=".65" d="M0 1550C1380 860 1710 2830 3840 1100V2160H0Z"/>
 </svg>

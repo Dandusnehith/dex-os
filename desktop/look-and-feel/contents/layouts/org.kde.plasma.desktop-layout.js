@@ -1,8 +1,14 @@
 // Executed by plasmashell when applying DEX's desktop layout.
 const bar = new Panel;
 bar.location = "top";
-bar.height = 32;
-bar.addWidget("org.kde.plasma.kickoff");
+bar.height = 36;
+const launcher = bar.addWidget("org.kde.plasma.kickoff");
+launcher.currentConfigGroup = ["General"];
+launcher.writeConfig("icon", "studio.dsdex.Monitor");
+launcher.writeConfig("favorites", [
+    "dex-files.desktop", "dex-terminal.desktop", "dex-text.desktop",
+    "dex-store.desktop", "dex-settings.desktop", "studio.dsdex.Monitor.desktop"
+]);
 bar.addWidget("org.kde.plasma.pager");
 bar.addWidget("org.kde.plasma.panelspacer");
 bar.addWidget("org.kde.plasma.systemtray");
@@ -12,14 +18,18 @@ const dock = new Panel;
 dock.location = "bottom";
 dock.alignment = "center";
 dock.lengthMode = "fit";
-dock.height = 54;
+dock.height = 62;
 dock.floating = true;
 const tasks = dock.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", [
-    "applications:org.kde.dolphin.desktop",
-    "applications:org.kde.konsole.desktop",
-    "applications:systemsettings.desktop"
+    "applications:dex-files.desktop",
+    "applications:dex-terminal.desktop",
+    "applications:dex-text.desktop",
+    "applications:dex-calendar.desktop",
+    "applications:dex-store.desktop",
+    "applications:dex-settings.desktop",
+    "applications:studio.dsdex.Monitor.desktop"
 ]);
 
 for (const desktop of desktops()) {

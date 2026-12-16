@@ -118,10 +118,6 @@
 }
 
 // Status badges
-.badge {
-  @include badge-base;
-}
-
 .badge--done {
   background: rgba($color-success, 0.15);
   color: $color-success;

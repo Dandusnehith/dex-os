@@ -1,9 +1,5 @@
-- ✅ Signed Ubuntu base media verification (gpgv + sha256)
-- ✅ Native <code>dex-monitor</code> compiles and runs (CTest: 2/2 pass)
-- ✅ DEX-branded live ISO assembled (xorriso, UEFI + BIOS El Torito)
-- ✅ UEFI boot → GRUB → Plymouth (DEX spinner/watermark) → Plasma Wayland
-- ✅ Calamares graphical install to blank 40 GiB virtio disk (GPT, EFI + ext4)
-- ✅ Installed reboot → Wayland desktop → DEX Monitor launch → Konsole launch
-- ✅ NetworkManager (virtio NIC), PipeWire audio, systemd services healthy
-- ✅ VMware Workstation (UEFI, Secure Boot off) + QEMU/KVM (OVMF, KVM accel)
-- ✅ Full DEX branding: GRUB, Plymouth, SDDM, Calamares, OS identity all rebranded
+- Signed base media and SHA-256 verification
+- Ten Release packages with executable and metadata checks
+- Fourteen native tests, including ten offscreen application launches
+- BIOS and UEFI boot catalog entries
+- UEFI live desktop boot on QEMU/KVM

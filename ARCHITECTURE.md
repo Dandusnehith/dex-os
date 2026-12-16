@@ -23,10 +23,17 @@ kernel kB are converted to bytes. The read-only QML properties `summary` and
 `fraction` are updated together. Malformed or missing data yields an explicit
 unavailable state. No D-Bus services or network listeners are introduced.
 
+The other nine programs use the shared `apps/main.cpp` window and a per-project
+`app.cpp`. Files embeds KIO widgets; Terminal hosts the Konsole KPart; Archive
+uses KF6Archive for ZIP and Ark for extraction. Settings and Store delegate
+changes to system modules and Discover. Screenshot uses Spectacle's Wayland
+capture service. Calendar uses per-user settings, Text saves through QSaveFile
+and Clipboard retains up to 100 entries in process memory after opt-in.
+
 ## Distribution integration
 
 Remaster only a signature- and digest-checked amd64 base. Replay its boot
 equipment with xorriso. Preserve APT archive identity and upstream legal
 notices. CPack builds `dex-desktop` with shared library dependencies detected
 by dpkg-shlibdeps and explicit QML runtime dependencies. The remaster installs
-this package into the live rootfs. No DEX update repository is published.
+this package and the other nine into the live rootfs. No DEX update repository is published.

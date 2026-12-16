@@ -1,22 +1,22 @@
 # Running DEX OS in VMware Workstation / Fusion / Player
 
-This guide covers booting the DEX OS development ISO (`dist/dex-os-0.2-amd64.iso`)
-in VMware. The ISO is UEFI-only, 5.2 GB, SHA-256
-`565102e641a4ba8d132a8a01189c129d933e69a3ca6b0b5ad2196725cee14b7b`.
+Use the development ISO and its matching `.sha256` file. Earlier 0.2 images
+have different digests. The ten-package image is in `dist/graphite/` on the
+Windows builder or `~/dex-build/next/` after a fresh source build.
 
 ## Quick-start VM settings (Workstation 17+, Fusion 13+, Player 17+)
 
 | Setting | Value |
 |---|---|
 | **Guest OS** | **Ubuntu 64-bit** (or **Other Linux 6.x kernel 64-bit**) |
-| **Firmware type** | **UEFI** (required—BIOS/CSM will not boot) |
+| **Firmware type** | **UEFI** (BIOS/CSM not tested) |
 | **Secure Boot** | **Disabled** (the ISO is not signed with Microsoft keys) |
 | **CPUs** | 4 vCPU (2 cores × 2 threads minimum; 4+ recommended) |
 | **Memory** | 4096 MB minimum; 8192 MB recommended |
 | **Graphics** | 3D acceleration **enabled**; 2 GB video memory |
 | **Network** | **NAT** (bridged works too) |
 | **Disk** | New 40 GB **NVMe** (SCSI also works); **do not** use the ISO as the disk |
-| **CD/DVD** | **Connect at power on** → **Use ISO image** → point to `dist/dex-os-0.2-amd64.iso` |
+| **CD/DVD** | **Connect at power on** → **Use ISO image** → select `dex-os-0.2-amd64.iso` |
 | **USB controller** | USB 3.1 (xHCI) |
 | **Sound** | HD Audio |
 | **Display** | Single monitor; auto-fit guest enabled |

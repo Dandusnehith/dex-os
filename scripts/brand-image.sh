@@ -1,23 +1,26 @@
 #!/usr/bin/env bash
-# Sourced by remaster.sh in the new private image staging directory.
-# $repo, $root, $work are set by the caller.
+set -euo pipefail
+repo=${1:?repository}
+root=${2:?staged filesystem}
+work=${3:?staging directory}
+[[ $work == /*/remaster.* && $root == "$work/rootfs" && -x $root/usr/bin/dex-monitor ]]
 assets=$repo/branding
-
-# System identification files - overwrite directly for remastered ISO.
 install -m644 "$assets/os-release" "$root/usr/lib/os-release"
 printf 'DISTRIB_ID=Dexos\nDISTRIB_RELEASE=0.2\nDISTRIB_CODENAME=resolute\nDISTRIB_DESCRIPTION="DEX OS Development"\n' > "$root/etc/lsb-release"
-printf 'DEX OS Development \n \l\n\n' > "$root/etc/issue"
-printf 'DEX OS Development\n' > "$root/etc/issue.net"
+echo 'DEX OS Development \n \l' > "$root/etc/issue"
+echo 'DEX OS Development' > "$root/etc/issue.net"
 
-# Start Plasma directly on the live medium. Casper selects this desktop ID.
-cat > "$root/usr/share/wayland-sessions/kubuntu-live-environment.desktop" <<'EOF'
+sessions=$root/usr/share/wayland-sessions
+sed -i '/^Name\[/d;s/^Name=.*/Name=DEX Desktop (Wayland)/' "$sessions/plasma.desktop"
+cat > "$sessions/kubuntu-live-environment.desktop" <<'EOF'
 [Desktop Entry]
 Name=DEX Live Desktop
 Exec=/usr/bin/startplasma-wayland
 Type=Application
 DesktopNames=KDE
 EOF
-cat > "$root/usr/share/applications/kubuntu-calamares.desktop" <<'EOF'
+apps=$root/usr/share/applications
+cat > "$apps/kubuntu-calamares.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=Install DEX OS
@@ -35,26 +38,59 @@ rsvg-convert -w 128 -h 128 "$repo/design/dex.svg" -o "$brand/mark.png"
 sed -i 's/^branding: kubuntu$/branding: dex/' "$root/etc/calamares/settings.conf"
 grep -qx 'branding: dex' "$root/etc/calamares/settings.conf"
 sed -i '/^show.*Url:/d' "$root/etc/calamares/modules/welcome.conf"
+sed -i 's/"kubuntu_boot"/"dex_boot"/;s/"kubuntu_2604"/"dex_root"/' "$root/etc/calamares/modules/partition.conf"
+sed -i 's/-u kubuntu firefox/-u dex firefox/' "$root/usr/bin/calamares-launch-normal"
+rm -f "$root/etc/skel/Desktop/"{org.kfocus.web.howtos,org.kubuntu.web.home}.desktop
+for entry in "$apps"/{org.kubuntu.web.*,org.kubuntu.restore-desktop-links,org.kde.plasma-welcome,org.kfocus.web.*,calamares-launch-oem}.desktop; do
+    if [[ -f $entry ]]; then
+        sed -i '/^NoDisplay=/d; /^\[Desktop Entry\]$/a NoDisplay=true' "$entry"
+    fi
+done
+for entry in "$apps"/{kdesystemsettings,org.kde.kdeconnect.*,org.kde.partitionmanager,org.kde.ksecretd}.desktop; do
+    if [[ -f $entry ]]; then
+        sed -i -E '/^(Name|GenericName|Comment)(\[[^]]+\])?=/s/\bKDE //g' "$entry"
+    fi
+done
 
-# Remove Kubuntu desktop shortcuts from live user's desktop.
-rm -f "$root/etc/skel/Desktop/org.kfocus.web.howtos.desktop" \
-       "$root/etc/skel/Desktop/org.kubuntu.web.home.desktop"
-
-# Keep the maintained Breeze greeter, with the DEX wallpaper and mark.
-install -d "$root/etc/sddm.conf.d"
-cat > "$root/etc/sddm.conf.d/90-dex.conf" <<'EOF'
-[Theme]
-Current=breeze
+skel=$root/etc/skel/.config
+install -d "$skel" "$root/etc/sddm.conf.d"
+cat > "$skel/kdeglobals" <<'EOF'
+[KDE]
+LookAndFeelPackage=studio.dsdex.desktop
+AnimationDurationFactor=0.8
+[General]
+ColorScheme=DexGraphite
+[Icons]
+Theme=breeze-dark
 EOF
-install -d "$root/usr/share/sddm/themes/breeze"
+printf '[KSplash]\nTheme=studio.dsdex.desktop\n' > "$skel/ksplashrc"
+cat > "$root/etc/xdg/kicker-extra-favoritesrc" <<'EOF'
+[General]
+Prepend=dex-files.desktop;preferred://browser;dex-terminal.desktop;dex-text.desktop;dex-store.desktop;dex-calendar.desktop;dex-settings.desktop;studio.dsdex.Monitor.desktop;
+IgnoreDefaults=true
+EOF
+printf '[Theme]\nname=default\n' > "$skel/plasmarc"
+printf '[Greeter][Wallpaper][org.kde.image][General]\nImage=file:///usr/share/wallpapers/DexStrata/contents/images/3840x2160.png\n' > "$skel/kscreenlockerrc"
+# Keep the package registered, but move the automatic welcome plugin out of
+# the discovery directory. A per-user kded6rc override alone is insufficient.
+welcome=/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kded/kded_plasma_welcome.so
+install -d "$root/usr/lib/dex"
+dpkg-divert --root="$root" --local --add --rename \
+    --divert /usr/lib/dex/kded_plasma_welcome.so "$welcome"
+test ! -e "$root$welcome"
+rsvg-convert -w 256 -h 256 "$repo/design/dex.svg" -o "$root/etc/skel/.face"
+printf '[Default Applications]\ntext/plain=dex-text.desktop\ninode/directory=dex-files.desktop\n' > "$skel/mimeapps.list"
+printf '[Theme]\nCurrent=breeze\nCursorSize=24\n' > "$root/etc/sddm.conf.d/99-dex.conf"
 cat > "$root/usr/share/sddm/themes/breeze/theme.conf.user" <<'EOF'
 [General]
 background=/usr/share/wallpapers/DexStrata/contents/images/3840x2160.png
 logo=/usr/share/icons/hicolor/scalable/apps/studio.dsdex.Monitor.svg
 showlogo=shown
+showClock=true
+color=#101823
 EOF
 
-# Reuse Plymouth's maintained two-step password, recovery and progress UI.
+# Keep password, recovery and update prompts from the maintained two-step plugin.
 themes=/usr/share/plymouth/themes
 target=$root$themes/dex
 install -d "$target"
@@ -62,16 +98,20 @@ cp "$root$themes/spinner/"*.png "$target/"
 sed -e '/^Name\[/d' -e 's/^Name=Spinner/Name=DEX OS/' \
     -e "s|^ImageDir=.*|ImageDir=$themes/dex|" \
     -e 's/WatermarkVerticalAlignment=.96/WatermarkVerticalAlignment=.43/' \
+    -e 's/0x000000/0x101823/g;s/0xffffff/0x85baff/' \
     "$root$themes/spinner/spinner.plymouth" > "$target/dex.plymouth"
-rsvg-convert -w 100 -h 100 "$repo/design/dex.svg" -o "$target/watermark.png"
-chroot "$root" update-alternatives --install "$themes/default.plymouth" default.plymouth "$themes/dex/dex.plymouth" 400
-chroot "$root" update-alternatives --set default.plymouth "$themes/dex/dex.plymouth"
-
-# GRUB concatenates initrds: preserve the upstream early microcode and Casper
-# UUID; apply the DEX Plymouth files in a final, uncompressed newc archive.
+rsvg-convert -w 108 -h 108 "$repo/design/dex.svg" -o "$target/watermark.png"
+update-alternatives --root "$root" --install "$themes/default.plymouth" default.plymouth "$themes/dex/dex.plymouth" 400
+update-alternatives --root "$root" --set default.plymouth "$themes/dex/dex.plymouth"
+sed -e 's/^Name=.*/Name=DEX OS Text/' -e 's/^title=.*/title=DEX OS/' \
+    -e 's/^Description=.*/Description=DEX OS text boot screen/' \
+    "$root$themes/kubuntu-text/kubuntu-text.plymouth" > "$target/dex-text.plymouth"
+update-alternatives --root "$root" --install "$themes/text.plymouth" text.plymouth "$themes/dex/dex-text.plymouth" 400
+update-alternatives --root "$root" --set text.plymouth "$themes/dex/dex-text.plymouth"
 overlay=$work/early-brand
 install -d "$overlay$themes" "$overlay/etc"
 cp -a "$target" "$overlay$themes/"
 ln -sf dex/dex.plymouth "$overlay$themes/default.plymouth"
+ln -sf dex/dex-text.plymouth "$overlay$themes/text.plymouth"
 cp "$assets/os-release" "$overlay/etc/os-release"
-(cd "$overlay" && find . -print0 | cpio --null --quiet -o -H newc) > dex-brand.cpio
+(cd "$overlay" && find . -print0 | cpio --null --quiet -o -H newc) > "$work/dex-brand.cpio"

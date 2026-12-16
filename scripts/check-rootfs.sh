@@ -3,16 +3,28 @@
 set -euo pipefail
 root=$(realpath "${1:?Specify extracted DEX rootfs}")
 [[ -d "$root" && "$root" != / ]]
-package=$(chroot "$root" dpkg-query -W -f='${Status}' dex-desktop)
-[[ $package == 'install ok installed' ]]
+guest=(chroot "$root")
+if [[ -n ${FAKEROOTKEY:-} ]]; then
+    guest=(env -u LD_PRELOAD unshare -Ur chroot "$root")
+fi
+for app in desktop files settings terminal store calendar text screenshot archive clipboard; do
+    package=$(dpkg-query --root="$root" -W -f='${Status}' "dex-$app")
+    [[ $package == 'install ok installed' ]]
+    [[ $app != desktop ]] || app=monitor
+    test -x "$root/usr/bin/dex-$app"
+    "${guest[@]}" ldd "/usr/bin/dex-$app" > "$root/tmp/dex-ldd"
+    if grep 'not found' "$root/tmp/dex-ldd"; then exit 1; fi
+done
+rm "$root/tmp/dex-ldd"
 grep -Fxq 'PRETTY_NAME="DEX OS Development"' "$root/usr/lib/os-release"
 config=/etc/skel/.config/kdeglobals
-theme=$(chroot "$root" kreadconfig6 --file "$config" --group KDE --key LookAndFeelPackage)
+theme=$("${guest[@]}" kreadconfig6 --file "$config" --group KDE --key LookAndFeelPackage)
 [[ $theme == studio.dsdex.desktop ]]
 test -s "$root/usr/share/plasma/look-and-feel/$theme/contents/layouts/org.kde.plasma.desktop-layout.js"
 test -s "$root/usr/share/wallpapers/DexStrata/contents/images/3840x2160.png"
 test -x "$root/usr/bin/calamares"
 test -s "$root/usr/share/wayland-sessions/plasma.desktop"
-chroot "$root" env QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
+"${guest[@]}" env QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
     HOME=/tmp XDG_CACHE_HOME=/tmp/dex-validation-cache /usr/bin/dex-monitor --smoke-test
+"${guest[@]}" rm -rf -- /tmp/dex-validation-cache
 echo "Verified package state, theme selection, wallpaper, installer and session files, and monitor startup."

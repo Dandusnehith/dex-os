@@ -2,10 +2,10 @@
 Type=Application
 Name=DEX Screenshot
 GenericName=Screenshot
-Comment=Capture screenshots and annotate them
+Comment=Capture, preview, copy and save screenshots
 Exec=dex-screenshot
 Icon=dex-screenshot
 Terminal=false
 Categories=Graphics;Photography;
 StartupNotify=true
-Keywords=screenshot;capture;screen;annotation;
+Keywords=screenshot;capture;screen;
