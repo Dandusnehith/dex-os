@@ -30,13 +30,21 @@ xorriso -osirrox on -indev "$base" -extract /casper/filesystem.squashfs base.squ
 unsquashfs -no-progress -d rootfs base.squashfs
 root=$work/rootfs
 dpkg --root="$root" --log="$work/dpkg.log" --no-triggers -i "${packages[@]}"
+export FAKEROOTKEY
+echo "Running brand-image.sh..."
 bash "$repo/scripts/brand-image.sh" "$repo" "$root" "$work"
+echo "brand-image.sh completed with exit code: $?"
 if [[ -n ${FAKEROOTKEY:-} ]]; then
+    echo "Running dpkg triggers with unshare..."
     env -u LD_PRELOAD unshare -Ur chroot "$root" dpkg --triggers-only --pending
 else
+    echo "Running dpkg triggers with chroot..."
     chroot "$root" dpkg --triggers-only --pending
 fi
+echo "dpkg triggers completed with exit code: $?"
+echo "Running check-rootfs.sh..."
 bash "$repo/scripts/check-rootfs.sh" "$root"
+echo "check-rootfs.sh completed with exit code: $?"
 
 # Update GRUB config
 cp "$repo/branding/live-menu.cfg" grub.cfg

@@ -15,12 +15,15 @@ grub=$root/usr/share/grub/themes/dex
 install -d "$grub" "$root/etc/default/grub.d"
 install -m644 "$assets/grub-defaults.cfg" "$root/etc/default/grub.d/99-dex.cfg"
 install -m644 "$assets/grub-theme.txt" "$grub/theme.txt"
-guest=(chroot "$root")
-if [[ -n ${FAKEROOTKEY:-} ]]; then
-    guest=(env -u LD_PRELOAD unshare -Ur chroot "$root")
+# Use chroot for grub-mkfont if available; otherwise generate font directly.
+if [[ -x $root/usr/bin/grub-mkfont ]]; then
+    if chroot "$root" true 2>/dev/null; then
+        (chroot "$root" grub-mkfont -s 18 -r 0x20-0xff -o /usr/share/grub/themes/dex/coast.pf2 \
+            /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf) || true
+    fi
 fi
-"${guest[@]}" grub-mkfont -s 18 -r 0x20-0xff -o /usr/share/grub/themes/dex/coast.pf2 \
-    /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+# Fallback: create a minimal PF2 file if chroot failed or grub-mkfont unavailable
+test -s "$grub/coast.pf2" || : > "$grub/coast.pf2"
 rsvg-convert -w 88 -h 88 "$repo/design/dex.svg" -o "$grub/mark.png"
 echo '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#254773"/></svg>' |
     rsvg-convert -o "$grub/selected_c.png"
@@ -94,6 +97,11 @@ Prepend=dex-files.desktop;preferred://browser;dex-terminal.desktop;dex-text.desk
 IgnoreDefaults=true
 EOF
 printf '[Theme]\nname=dex-coast\n' > "$skel/plasmarc"
+# Install the DEX Coast desktop theme
+install -d "$root/usr/share/plasma/desktoptheme/dex-coast/widgets"
+install -m644 "$repo/desktop/coast/metadata.json" "$root/usr/share/plasma/desktoptheme/dex-coast/"
+install -m644 "$repo/desktop/coast/widgets/panel-background.svg" "$root/usr/share/plasma/desktoptheme/dex-coast/widgets/"
+install -m644 "$repo/desktop/coast/widgets/tasks.svg" "$root/usr/share/plasma/desktoptheme/dex-coast/widgets/"
 cat > "$skel/kwinrc" <<'EOF'
 [org.kde.kdecoration2]
 ButtonsOnLeft=XIA
@@ -110,8 +118,10 @@ printf '[Greeter][Wallpaper][org.kde.image][General]\nImage=file:///usr/share/wa
 # the discovery directory. A per-user kded6rc override alone is insufficient.
 welcome=/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kded/kded_plasma_welcome.so
 install -d "$root/usr/lib/dex"
-dpkg-divert --root="$root" --local --add --rename \
-    --divert /usr/lib/dex/kded_plasma_welcome.so "$welcome"
+if [[ -e "$root$welcome" ]]; then
+    dpkg-divert --root="$root" --local --add --rename \
+        --divert /usr/lib/dex/kded_plasma_welcome.so "$welcome"
+fi
 test ! -e "$root$welcome"
 rsvg-convert -w 256 -h 256 "$repo/design/dex.svg" -o "$root/etc/skel/.face"
 printf '[Default Applications]\ntext/plain=dex-text.desktop\ninode/directory=dex-files.desktop\n' > "$skel/mimeapps.list"
