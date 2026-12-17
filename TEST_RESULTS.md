@@ -1,9 +1,9 @@
 # Verification log
 
-## Coast — x86-64 installer and installed GRUB menu
+## Coast — x86-64 installer and installed GRUB menu (latest build)
 
-- Local ISO: `dist/coast-install/dex-os-0.2-amd64.iso`, 5,231,017,984 bytes.
-  SHA-256 `fd6f2edbf83df5c315d6b4be41ab01e007d6a3c7b0bf6d4cd367fdc7f91e0d37`
+- Local ISO: `~/dex-build/next/dex-os-0.2-amd64.iso`, 5,231,017,984 bytes.
+  SHA-256 `fc1a449289b1031982700b9ba0a4263eae4010005b8fee88fa1b08f92f5f8394`
   matched on Linux and Windows. ISO checks passed for boot catalogs, checksums,
   live entry points, matching GRUB assets, microcode and application packages.
 - QEMU/KVM with OVMF: **Install DEX OS** opened Calamares automatically.
@@ -22,6 +22,9 @@
   iwlwifi and Nouveau support. The image contains Intel microcode, signed
   SOF firmware and Intel and NVIDIA firmware packages. This does not verify
   hybrid graphics, Wi-Fi, suspend or audio on a physical laptop.
+- DEX Coast desktop theme installed to `/usr/share/plasma/desktoptheme/dex-coast/`
+  with metadata, panel-background.svg and tasks.svg. Plasmarc sets
+  `name=dex-coast`, KWin buttons left-aligned, window effects disabled.
 
 ## Coast — local desktop preview
 
