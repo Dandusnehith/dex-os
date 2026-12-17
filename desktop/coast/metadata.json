@@ -1,0 +1,9 @@
+{
+    "KPlugin": {
+        "Id": "dex-coast",
+        "Name": "DEX Coast",
+        "Description": "Compact graphite panels with a frosted edge",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

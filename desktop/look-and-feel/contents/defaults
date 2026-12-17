@@ -5,7 +5,13 @@ ColorScheme=DexGraphite
 Theme=breeze-dark
 
 [plasmarc][Theme]
-name=default
+name=dex-coast
+
+[kwinrc][org.kde.kdecoration2]
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+BorderSizeAuto=false
+BorderSize=None
 
 [Wallpaper]
 Image=DexStrata

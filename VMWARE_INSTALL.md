@@ -56,11 +56,10 @@ Save as `dex-os.vmx` and open in Workstation / Fusion / Player.
 ## Boot flow
 
 1. Power on → VMware UEFI shell appears briefly → **GRUB menu** titled “DEX OS”.
-2. Select **Try or Install DEX OS** (default, 30 s timeout).
+2. Select **Install DEX OS** on Coast installer media, or **Try or Install DEX OS** on Graphite R2.
 3. Plymouth shows the **DEX OS spinner + watermark** (not Kubuntu).
 4. Live desktop loads: **Plasma 6 Wayland**, top bar, bottom dock, Strata wallpaper.
-5. Desktop shortcut: **Install DEX OS** → Calamares branded **“Install DEX OS”**,
-   product icons use the DEX mark.
+5. If the installer did not open automatically, use **Install DEX OS** on the desktop.
 6. After install finishes, **shut down**, **disconnect the ISO**, power on again.
 7. Boots from the virtual NVMe disk into the installed DEX OS desktop.
 

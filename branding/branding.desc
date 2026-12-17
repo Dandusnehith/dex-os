@@ -6,7 +6,7 @@ strings:
     shortProductName: DEX OS
     version: "0.2"
     shortVersion: "0.2"
-    versionedName: DEX OS Development
+    versionedName: DEX OS 0.2 Coast
     shortVersionedName: DEX OS 0.2
     bootloaderEntryName: DEX OS
 images:

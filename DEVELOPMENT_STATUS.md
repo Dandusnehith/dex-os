@@ -9,6 +9,10 @@ packages, checks their linked libraries and the new-user profile, then
 compares privileged file metadata before assembling an ISO. See
 [build instructions](BUILD_INSTRUCTIONS.md) and [test evidence](TEST_RESULTS.md).
 
+Coast passed a clean UEFI installation to an emulated NVMe disk, a disk-only
+GRUB boot and ten installed application launches. The separate live USB
+emulation reached Calamares. Physical hardware testing remains pending.
+
 Graphite passed a clean VM installation, password login and ten Wayland app
 startup checks. A desktop preference and Calendar event survived reboot.
 Ongoing release gates include update

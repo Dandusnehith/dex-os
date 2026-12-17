@@ -33,8 +33,13 @@ virtual disk** attached to a separate VM. Never pass physical drives.
 
 To test installation, set `export DEX_VM_DIR=$(mktemp -d)` and run the VM
 command with the additional argument `install`. It creates a new 40 GiB
-sparse qcow2. After guest shutdown, use `reboot` in place of `install` with
+sparse qcow2. Set `DEX_DISK_BUS=nvme` on the install command to emulate
+NVMe instead of virtio. The launcher remembers the disk bus. After guest
+shutdown, use `bash scripts/live-vm.sh - reboot` with
 the same directory to test the installed system without optical media.
+To reopen the ISO after cancelling an installation, use `setup` with the
+same VM directory. This boots the media with the existing disk attached;
+`install` still refuses an existing disk.
 
 ## Recovery
 

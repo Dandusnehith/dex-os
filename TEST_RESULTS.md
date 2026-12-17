@@ -1,5 +1,39 @@
 # Verification log
 
+## Coast — x86-64 installer and installed GRUB menu
+
+- Local ISO: `dist/coast-install/dex-os-0.2-amd64.iso`, 5,231,017,984 bytes.
+  SHA-256 `fd6f2edbf83df5c315d6b4be41ab01e007d6a3c7b0bf6d4cd367fdc7f91e0d37`
+  matched on Linux and Windows. ISO checks passed for boot catalogs, checksums,
+  live entry points, matching GRUB assets, microcode and application packages.
+- QEMU/KVM with OVMF: **Install DEX OS** opened Calamares automatically.
+  **Try DEX OS** opened the live desktop with a manual installer shortcut.
+  A separate read-only emulated USB mass-storage boot reached the installer,
+  which correctly blocked installation when no target disk was connected.
+- Calamares installed to a blank 40 GiB emulated NVMe disk. After ejecting
+  the ISO, GRUB displayed the DEX theme, normal boot, advanced options,
+  memory tests and firmware settings. The menu booted the default entry
+  automatically. Password login succeeded; `uname -m` returned `x86_64`,
+  root was `/dev/nvme0n1p2` and the session was Wayland. No failed system
+  units or dpkg audit findings. All ten app smoke tests exited 0.
+- On the previous Coast VM, applying the theme and GRUB defaults followed
+  by `update-grub` and `grub-script-check` restored the visible menu.
+- Kernel `7.0.0-30-generic` includes Intel P-state, VMD, NVMe, i915, Xe,
+  iwlwifi and Nouveau support. The image contains Intel microcode, signed
+  SOF firmware and Intel and NVIDIA firmware packages. This does not verify
+  hybrid graphics, Wi-Fi, suspend or audio on a physical laptop.
+
+## Coast — local desktop preview
+
+- Built all ten packages in Release mode; 14 native tests passed.
+- Installed the packages on a separate copy of the R2 QEMU disk. Verified the
+  46 px floating dock, running indicators, left window controls and global
+  app menu. Files → New tab opened a second tab. All ten Wayland startup
+  checks returned 0. The layout persisted after a disk-only restart.
+- `dist/coast/dex-os-0.2-amd64.iso` passed `scripts/verify-iso.sh`.
+  SHA-256: `d2840f015c7c652c3fb0fbd47905de1b290a3ab00baad2a3c08c9ea9a3053b82`.
+  The desktop checks above used the upgraded VM, not a fresh Coast install.
+
 ## Graphite R2 — UEFI VM preview
 
 - `dist/graphite-r2/dex-os-0.2-amd64.iso` (5,230,952,448 bytes).

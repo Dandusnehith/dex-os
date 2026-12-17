@@ -6,9 +6,19 @@ work=${3:?staging directory}
 [[ $work == /*/remaster.* && $root == "$work/rootfs" && -x $root/usr/bin/dex-monitor ]]
 assets=$repo/branding
 install -m644 "$assets/os-release" "$root/usr/lib/os-release"
-printf 'DISTRIB_ID=Dexos\nDISTRIB_RELEASE=0.2\nDISTRIB_CODENAME=resolute\nDISTRIB_DESCRIPTION="DEX OS Development"\n' > "$root/etc/lsb-release"
-echo 'DEX OS Development \n \l' > "$root/etc/issue"
-echo 'DEX OS Development' > "$root/etc/issue.net"
+printf 'DISTRIB_ID=Dexos\nDISTRIB_RELEASE=0.2\nDISTRIB_CODENAME=resolute\nDISTRIB_DESCRIPTION="DEX OS 0.2 Coast"\n' > "$root/etc/lsb-release"
+echo 'DEX OS 0.2 Coast \n \l' > "$root/etc/issue"
+echo 'DEX OS 0.2 Coast' > "$root/etc/issue.net"
+
+# Calamares runs grub-mkconfig in the installed system.
+grub=$root/usr/share/grub/themes/dex
+install -d "$grub" "$root/etc/default/grub.d"
+install -m644 "$assets/grub-defaults.cfg" "$root/etc/default/grub.d/99-dex.cfg"
+install -m644 "$assets/grub-theme.txt" "$grub/theme.txt"
+rsvg-convert -w 88 -h 88 "$repo/design/dex.svg" -o "$grub/mark.png"
+echo '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#254773"/></svg>' |
+    rsvg-convert -o "$grub/selected_c.png"
+cp -r "$grub" "$work/dex"
 
 sessions=$root/usr/share/wayland-sessions
 sed -i '/^Name\[/d;s/^Name=.*/Name=DEX Desktop (Wayland)/' "$sessions/plasma.desktop"
@@ -20,6 +30,14 @@ Type=Application
 DesktopNames=KDE
 EOF
 apps=$root/usr/share/applications
+install -Dm755 "$assets/start-installer" "$root/usr/lib/dex/start-installer"
+cat > "$root/etc/xdg/autostart/dex-installer.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Install DEX OS
+TryExec=/usr/bin/calamares-launch-normal
+Exec=/usr/lib/dex/start-installer
+EOF
 cat > "$apps/kubuntu-calamares.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
@@ -37,7 +55,7 @@ rsvg-convert "$assets/banner.svg" -o "$brand/banner.png"
 rsvg-convert -w 128 -h 128 "$repo/design/dex.svg" -o "$brand/mark.png"
 sed -i 's/^branding: kubuntu$/branding: dex/' "$root/etc/calamares/settings.conf"
 grep -qx 'branding: dex' "$root/etc/calamares/settings.conf"
-sed -i '/^show.*Url:/d' "$root/etc/calamares/modules/welcome.conf"
+sed -i '/^show.*Url:/d;s/requiredStorage:.*/requiredStorage: 25/;s/requiredRam:.*/requiredRam: 3/' "$root/etc/calamares/modules/welcome.conf"
 sed -i 's/"kubuntu_boot"/"dex_boot"/;s/"kubuntu_2604"/"dex_root"/' "$root/etc/calamares/modules/partition.conf"
 sed -i 's/-u kubuntu firefox/-u dex firefox/' "$root/usr/bin/calamares-launch-normal"
 rm -f "$root/etc/skel/Desktop/"{org.kfocus.web.howtos,org.kubuntu.web.home}.desktop
@@ -69,7 +87,14 @@ cat > "$root/etc/xdg/kicker-extra-favoritesrc" <<'EOF'
 Prepend=dex-files.desktop;preferred://browser;dex-terminal.desktop;dex-text.desktop;dex-store.desktop;dex-calendar.desktop;dex-settings.desktop;studio.dsdex.Monitor.desktop;
 IgnoreDefaults=true
 EOF
-printf '[Theme]\nname=default\n' > "$skel/plasmarc"
+printf '[Theme]\nname=dex-coast\n' > "$skel/plasmarc"
+cat > "$skel/kwinrc" <<'EOF'
+[org.kde.kdecoration2]
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+BorderSizeAuto=false
+BorderSize=None
+EOF
 printf '[Greeter][Wallpaper][org.kde.image][General]\nImage=file:///usr/share/wallpapers/DexStrata/contents/images/3840x2160.png\n' > "$skel/kscreenlockerrc"
 # Keep the package registered, but move the automatic welcome plugin out of
 # the discovery directory. A per-user kded6rc override alone is insufficient.

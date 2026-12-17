@@ -21,7 +21,7 @@ void Window::setup() {
         tree->clear();
         tree->setProperty("archive",name);
         extract->setEnabled(true);
-        setWindowTitle(QFileInfo(name).fileName()+" · DEX Archive");
+        setWindowTitle(QFileInfo(name).fileName());
         QList<QPair<const KArchiveDirectory*,QTreeWidgetItem*>> pending{{zip.directory(),tree->invisibleRootItem()}};
         while (!pending.isEmpty()) {
             auto [dir,parent] = pending.takeFirst();

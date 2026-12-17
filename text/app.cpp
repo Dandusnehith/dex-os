@@ -9,7 +9,7 @@ void Window::setup() {
     auto identify = [=](const QString &file) {
         editor->document()->setMetaInformation(QTextDocument::DocumentUrl,file);
         editor->document()->setModified(false);
-        setWindowTitle((file.isEmpty() ? "Untitled" : QFileInfo(file).fileName()) + QString("[*] · DEX Text"));
+        setWindowTitle((file.isEmpty() ? "Untitled" : QFileInfo(file).fileName()) + QString("[*]"));
     };
     connect(editor,&QPlainTextEdit::modificationChanged,this,&Window::setWindowModified);
     auto save = [=](bool as) {
@@ -51,9 +51,12 @@ void Window::setup() {
     button("Save","document-save",[=]{ save(false); })->setShortcut(QKeySequence::Save);
     button("Save as","document-save-as",[=]{ save(true); })->setShortcut(QKeySequence::SaveAs);
     auto find = new QLineEdit;
-    find->setPlaceholderText("Find text · Enter for next match");
     find->setClearButtonEnabled(true);
-    body->addWidget(find);
+    find->setMaximumWidth(240);
+    tools->setAlignment({});
+    tools->addStretch();
+    tools->addWidget(find);
+    find->setPlaceholderText("Find");
     new QShortcut(QKeySequence::Find,this,[find]{ find->setFocus(); find->selectAll(); });
     connect(find,&QLineEdit::returnPressed,this,[=]{
         if (!editor->find(find->text())) {

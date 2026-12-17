@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="64" viewBox="0 0 104 64">
+  <!-- Independent nine-slice artwork and blur mask. Keep the content margins
+       narrower than the corners so the dock has room for 32 px icons. -->
+  <g fill="#363740" fill-opacity=".76" stroke="none">
+    <rect id="center" x="16" y="16" width="16" height="16"/>
+    <g id="top"><rect x="16" width="16" height="16"/><path fill="#fff" fill-opacity=".23" d="M16 0h16v1H16z"/></g>
+    <g id="bottom"><rect x="16" y="32" width="16" height="16"/><path fill="#fff" fill-opacity=".13" d="M16 47h16v1H16z"/></g>
+    <g id="left"><rect y="16" width="16" height="16"/><path fill="#fff" fill-opacity=".17" d="M0 16h1v16H0z"/></g>
+    <g id="right"><rect x="32" y="16" width="16" height="16"/><path fill="#fff" fill-opacity=".17" d="M47 16h1v16h-1z"/></g>
+    <g id="topleft"><path d="M0 16A16 16 0 0 1 16 0v16z"/><path fill="#fff" fill-opacity=".2" d="M0 16A16 16 0 0 1 16 0v1A15 15 0 0 0 1 16z"/></g>
+    <g id="topright"><path d="M32 0a16 16 0 0 1 16 16H32z"/><path fill="#fff" fill-opacity=".2" d="M32 0a16 16 0 0 1 16 16h-1A15 15 0 0 0 32 1z"/></g>
+    <g id="bottomleft"><path d="M0 32a16 16 0 0 0 16 16V32z"/><path fill="#fff" fill-opacity=".15" d="M0 32a16 16 0 0 0 16 16v-1A15 15 0 0 1 1 32z"/></g>
+    <g id="bottomright"><path d="M32 48a16 16 0 0 0 16-16H32z"/><path fill="#fff" fill-opacity=".15" d="M32 48a16 16 0 0 0 16-16h-1a15 15 0 0 1-15 15z"/></g>
+  </g>
+  <g transform="translate(56)">
+    <rect id="mask-center" x="16" y="16" width="16" height="16"/>
+    <rect id="mask-top" x="16" width="16" height="16"/>
+    <rect id="mask-bottom" x="16" y="32" width="16" height="16"/>
+    <rect id="mask-left" y="16" width="16" height="16"/>
+    <rect id="mask-right" x="32" y="16" width="16" height="16"/>
+    <path id="mask-topleft" d="M0 16A16 16 0 0 1 16 0v16z"/>
+    <path id="mask-topright" d="M32 0a16 16 0 0 1 16 16H32z"/>
+    <path id="mask-bottomleft" d="M0 32a16 16 0 0 0 16 16V32z"/>
+    <path id="mask-bottomright" d="M32 48a16 16 0 0 0 16-16H32z"/>
+  </g>
+  <rect id="hint-left-margin" y="52" width="7" height="1"/>
+  <rect id="hint-right-margin" x="10" y="52" width="7" height="1"/>
+  <rect id="hint-top-margin" x="20" y="52" width="1" height="2"/>
+  <rect id="hint-bottom-margin" x="24" y="52" width="1" height="2"/>
+</svg>

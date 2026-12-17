@@ -5,6 +5,9 @@
 
 void Window::setup() {
     auto tabs = new QTabWidget;
+    body->setContentsMargins(0,0,0,0);
+    body->setSpacing(0);
+    tabs->setDocumentMode(true);
     tabs->setTabsClosable(true);
     body->addWidget(tabs);
     auto add = [this,tabs] {
@@ -29,6 +32,15 @@ void Window::setup() {
         view->setFocus();
     };
     connect(tabs,&QTabWidget::tabCloseRequested,tabs,[tabs](int i){ tabs->widget(i)->deleteLater(); });
-    button("New tab","tab-new",add)->setShortcut(QKeySequence("Ctrl+Shift+T"));
+    auto newTab = new QAction(tr("New tab"),this);
+    newTab->setShortcut(QKeySequence("Ctrl+Shift+T"));
+    connect(newTab,&QAction::triggered,this,add);
+    addAction(newTab);
+    auto plus = new QToolButton;
+    plus->setDefaultAction(newTab);
+    plus->setIcon(QIcon::fromTheme("list-add"));
+    plus->setAutoRaise(true);
+    tabs->setCornerWidget(plus);
+    tabs->setTabBarAutoHide(false);
     add();
 }

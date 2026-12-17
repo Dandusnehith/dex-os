@@ -1,13 +1,15 @@
 #include "app.h"
 
 void Window::setup() {
+    resize(460,540);
     button("All settings", "configure", [this]{ launch("systemsettings"); });
     auto filter = new QLineEdit;
     filter->setPlaceholderText("Find a setting");
     filter->setClearButtonEnabled(true);
-    body->addWidget(filter);
+    tools->setAlignment({});
+    tools->insertWidget(0,filter,1);
     auto list = new QListWidget;
-    list->setIconSize({28,28});
+    list->setIconSize({20,20});
     body->addWidget(list);
     struct Module { QString name, icon, id; };
     const Module modules[] = {

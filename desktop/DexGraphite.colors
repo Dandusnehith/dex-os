@@ -3,25 +3,29 @@ Name=DEX Graphite
 ColorScheme=DexGraphite
 
 [Colors:Window]
-BackgroundNormal=24,29,36
-ForegroundNormal=232,238,245
+BackgroundNormal=41,42,46
+ForegroundNormal=242,242,244
 
 [Colors:View]
-BackgroundNormal=17,21,27
-BackgroundAlternate=29,35,43
+BackgroundNormal=32,33,37
+BackgroundAlternate=37,38,42
 ForegroundNormal=232,238,245
 ForegroundLink=133,186,255
 
 [Colors:Button]
-BackgroundNormal=50,59,72
+BackgroundNormal=59,60,65
 ForegroundNormal=232,238,245
 
 [Colors:Selection]
-BackgroundNormal=133,186,255
-ForegroundNormal=17,21,27
+BackgroundNormal=40,100,199
+ForegroundNormal=255,255,255
+
+[Colors:Header]
+BackgroundNormal=41,42,46
+ForegroundNormal=242,242,244
 
 [WM]
-activeBackground=24,29,36
+activeBackground=41,42,46
 activeForeground=232,238,245
-inactiveBackground=24,29,36
+inactiveBackground=41,42,46
 inactiveForeground=165,177,192

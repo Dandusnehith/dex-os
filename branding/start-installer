@@ -1,0 +1,6 @@
+#!/bin/sh
+# Only the dedicated live boot entry opens the interactive installer.
+grep -qw 'dex[.]install=1' /proc/cmdline || exit 0
+test -f /cdrom/casper/filesystem.squashfs || exit 0
+test -x /usr/bin/calamares-launch-normal || exit 0
+exec sudo -n /usr/bin/calamares-launch-normal

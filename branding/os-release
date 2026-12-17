@@ -1,8 +1,8 @@
 NAME="DEX OS"
-PRETTY_NAME="DEX OS Development"
+PRETTY_NAME="DEX OS 0.2 Coast"
 ID=dexos
 ID_LIKE="ubuntu debian"
-VERSION="0.2 (Development)"
+VERSION="0.2 (Coast)"
 VERSION_ID="0.2"
 VERSION_CODENAME=resolute
 UBUNTU_CODENAME=resolute

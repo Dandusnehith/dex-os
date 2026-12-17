@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="256" viewBox="0 0 48 256">
+  <!-- Full-size transparent bounds keep each indicator centred under its icon. -->
+  <g id="normal-center">
+    <rect width="48" height="42" fill="none"/>
+    <circle cx="24" cy="39" r="2" fill="#fff" opacity=".78"/>
+  </g>
+  <g id="focus-center" transform="translate(0 42)">
+    <rect width="48" height="42" fill="none"/>
+    <rect x="20" y="37" width="8" height="4" rx="2" fill="#fff"/>
+  </g>
+  <g id="hover-center" transform="translate(0 84)">
+    <rect width="48" height="42" fill="none"/>
+    <rect x="3" y="1" width="42" height="40" rx="10" fill="#fff" opacity=".15"/>
+  </g>
+  <g id="minimized-center" transform="translate(0 126)">
+    <rect width="48" height="42" fill="none"/>
+    <circle cx="24" cy="39" r="2" fill="#fff" opacity=".48"/>
+  </g>
+  <g id="attention-center" transform="translate(0 168)">
+    <rect width="48" height="42" fill="none"/>
+    <circle cx="24" cy="39" r="2.5" fill="#ffbe69"/>
+  </g>
+  <rect id="progress-center" y="210" width="48" height="42" rx="10" fill="#579eff" opacity=".4"/>
+  <rect id="normal-hint-top-margin" y="252" width="1" height="3"/>
+  <rect id="normal-hint-bottom-margin" x="2" y="252" width="1" height="4"/>
+  <rect id="normal-hint-left-margin" x="4" y="252" width="4" height="1"/>
+  <rect id="normal-hint-right-margin" x="10" y="252" width="4" height="1"/>
+</svg>

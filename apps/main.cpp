@@ -6,18 +6,18 @@ Window::Window(const QString &title) {
     auto page = new QWidget;
     setCentralWidget(page);
     body = new QVBoxLayout(page);
-    body->setContentsMargins(22, 18, 22, 22);
-    body->setSpacing(16);
+    body->setContentsMargins(12, 9, 12, 12);
+    body->setSpacing(9);
     tools = new QHBoxLayout;
-    auto heading = new QLabel(title);
-    heading->setStyleSheet("font-size:21px; font-weight:600");
-    tools->addWidget(heading);
-    tools->addStretch();
+    tools->setSpacing(5);
+    tools->setAlignment(Qt::AlignLeft);
     body->addLayout(tools);
 }
 
 QPushButton *Window::button(const QString &label, const QString &icon, std::function<void()> run) {
     auto b = new QPushButton(QIcon::fromTheme(icon), label);
+    b->setFlat(true);
+    b->setIconSize({16,16});
     connect(b, &QPushButton::clicked, this, std::move(run));
     tools->addWidget(b);
     return b;
@@ -39,29 +39,58 @@ int main(int argc, char **argv) {
     name[0] = name[0].toUpper();
     app.setApplicationDisplayName("DEX " + name);
     if (app.styleHints()->colorScheme() != Qt::ColorScheme::Light) {
-        QPalette p(QColor("#253348"), QColor("#182333"));
-        p.setColor(QPalette::WindowText, QColor("#ecf3ff"));
-        p.setColor(QPalette::Text, QColor("#ecf3ff"));
-        p.setColor(QPalette::Base, QColor("#101823"));
-        p.setColor(QPalette::Midlight, QColor("#354764"));
-        p.setColor(QPalette::Highlight, QColor("#88caff"));
-        p.setColor(QPalette::HighlightedText, QColor("#091423"));
-        p.setColor(QPalette::ButtonText, QColor("#ecf3ff"));
-        p.setColor(QPalette::PlaceholderText, QColor("#97aac4"));
+        auto p = app.palette();
+        p.setColor(QPalette::Window, QColor("#292a2e"));
+        p.setColor(QPalette::Button, QColor("#3b3c41"));
+        p.setColor(QPalette::WindowText, QColor("#f2f2f4"));
+        p.setColor(QPalette::Text, QColor("#ececef"));
+        p.setColor(QPalette::Base, QColor("#202125"));
+        p.setColor(QPalette::AlternateBase, QColor("#25262a"));
+        p.setColor(QPalette::Midlight, QColor("#44454b"));
+        p.setColor(QPalette::Highlight, QColor("#2864c7"));
+        p.setColor(QPalette::HighlightedText, Qt::white);
+        p.setColor(QPalette::ButtonText, QColor("#ececef"));
+        p.setColor(QPalette::PlaceholderText, QColor("#a4a5ad"));
+        p.setColor(QPalette::Disabled, QPalette::ButtonText, QColor("#85858b"));
         app.setPalette(p);
     }
     app.setStyleSheet(R"(
-        QPushButton, QLineEdit, QComboBox, QSpinBox {
-            padding: 8px 12px; border: 1px solid palette(midlight); border-radius: 8px;
+        QPushButton, QLineEdit {
+            padding: 4px 9px; min-height: 19px; border: 1px solid transparent; border-radius: 6px;
         }
+        QLineEdit { background: palette(base); border-color: palette(midlight) }
         QPushButton {background: palette(button)}
-        QPushButton:hover, QLineEdit:focus {border-color: palette(highlight)}
+        QPushButton:flat { background: transparent }
+        QPushButton:hover { background: palette(midlight) }
+        QPushButton:focus, QLineEdit:focus {border-color: palette(highlight)}
         QPushButton:pressed {color: palette(highlighted-text); background: palette(highlight)}
-        QListWidget, QPlainTextEdit {border: none; border-radius: 10px; padding: 8px}
-        QListWidget::item {padding: 10px; border-radius: 6px}
+        QListWidget, QPlainTextEdit {border: none; border-radius: 7px; padding: 5px}
+        QListWidget::item {padding: 6px; border-radius: 5px}
+        QListWidget::item:hover:!selected {background: palette(button)}
+        QTabWidget::pane {border: none}
     )");
     Window w(app.applicationDisplayName());
     w.setup();
+    // Export real commands to the desktop menu; on other desktops Qt places
+    // the same menu inside the window. Keep shortcuts owned by the controls.
+    auto commands = w.menuBar()->addMenu(name);
+    for (auto action : w.actions()) commands->addAction(action);
+    for (int i=0; i<w.tools->count(); ++i) {
+        auto control = qobject_cast<QPushButton *>(w.tools->itemAt(i)->widget());
+        if (!control) continue;
+        auto action = commands->addAction(control->icon(),control->text(),control,&QPushButton::click);
+        QObject::connect(commands,&QMenu::aboutToShow,control,[control,action]{
+            action->setEnabled(control->isEnabled());
+        });
+    }
+    commands->addSeparator();
+    commands->addAction(QObject::tr("Quit %1").arg(name),QKeySequence::Quit,&w,&QWidget::close);
+    auto windowMenu = w.menuBar()->addMenu(QObject::tr("Window"));
+    windowMenu->addAction(QObject::tr("Minimize"),&w,&QWidget::showMinimized);
+    windowMenu->addAction(QObject::tr("Zoom"),&w,[&w]{
+        if (w.isMaximized()) w.showNormal(); else w.showMaximized();
+    });
+    windowMenu->addAction(QObject::tr("Close"),&w,&QWidget::close);
     w.show();
     if (app.arguments().contains("--smoke-test"))
         QTimer::singleShot(300, &app, &QApplication::quit);

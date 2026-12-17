@@ -26,7 +26,6 @@ work=$(mktemp -d "$build/remaster.XXXXXXXX")
 echo "Image staging directory: $work"
 cd "$work"
 xorriso -osirrox on -indev "$base" -extract /casper/filesystem.squashfs base.squashfs \
-    -extract /boot/grub/grub.cfg grub.cfg -extract /boot/grub/loopback.cfg loopback.cfg \
     -extract /md5sum.txt md5sum.txt
 unsquashfs -no-progress -d rootfs base.squashfs
 root=$work/rootfs
@@ -40,15 +39,9 @@ fi
 bash "$repo/scripts/check-rootfs.sh" "$root"
 
 # Update GRUB config
-sed -i '/menuentry "OEM install/,/^}/d;s/Kubuntu/DEX OS/g;s|initrd /casper/initrd|initrd /casper/initrd /casper/dex-brand.cpio|;s/set timeout=30/set timeout=8/;s/black\/light-gray/black\/light-cyan/' grub.cfg loopback.cfg
-grep -q dex-brand.cpio grub.cfg
-mkdir dex
-cp "$repo/branding/grub-theme.txt" dex/theme.txt
-rsvg-convert -w 88 -h 88 "$repo/design/dex.svg" -o dex/mark.png
-echo '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#254773"/></svg>' |
-    rsvg-convert -o dex/selected_c.png
-sed -i '/^loadfont unicode/a insmod all_video\ninsmod gfxterm\ninsmod png\ninsmod gfxmenu\nset gfxmode=auto\nterminal_output gfxterm\nset theme=($root)/boot/grub/dex/theme.txt\nexport theme' grub.cfg
-printf 'DEX OS 0.2 Development amd64\n' > disk-info
+cp "$repo/branding/live-menu.cfg" grub.cfg
+sed 's|linux /casper/vmlinuz |linux /casper/vmlinuz iso-scan/filename=${iso_path} |' grub.cfg > loopback.cfg
+printf 'DEX OS 0.2 Coast amd64\n' > disk-info
 
 # Rebuild squashfs
 mksquashfs "$root" filesystem.squashfs -noappend -comp zstd -processors 8 -no-progress

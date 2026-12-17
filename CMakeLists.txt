@@ -25,6 +25,7 @@ install(FILES monitor/studio.dsdex.Monitor.desktop DESTINATION share/application
 install(FILES design/dex.svg DESTINATION share/icons/hicolor/scalable/apps RENAME studio.dsdex.Monitor.svg)
 install(DIRECTORY desktop/look-and-feel/ DESTINATION share/plasma/look-and-feel/studio.dsdex.desktop)
 install(FILES desktop/DexGraphite.colors DESTINATION share/color-schemes)
+install(DIRECTORY desktop/coast/ DESTINATION share/plasma/desktoptheme/dex-coast)
 
 find_program(RSVG rsvg-convert REQUIRED)
 add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/3840x2160.png"

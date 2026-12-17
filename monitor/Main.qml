@@ -4,12 +4,12 @@ import QtQuick.Layouts
 
 ApplicationWindow {
     visible: true
-    width: 610
-    height: 360
+    width: 520
+    height: 320
     minimumWidth: 400
     minimumHeight: 300
     title: qsTr("DEX Monitor")
-    color: "#101823"
+    color: "#292a2e"
     property var history: [memoryMonitor.fraction]
     Connections {
         target: memoryMonitor
@@ -20,19 +20,19 @@ ApplicationWindow {
     }
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 26
-        spacing: 12
+        anchors.margins: 16
+        spacing: 8
         RowLayout {
             Layout.fillWidth: true
-            Label { text: qsTr("System memory"); font.pixelSize: 23; color: "#f1f6ff"; Layout.fillWidth: true }
-            Label { text: Math.round(100 * memoryMonitor.fraction) + "%"; font.pixelSize: 32; font.bold: true; color: "#89dcff" }
+            Label { text: qsTr("Memory"); font.pixelSize: 17; font.weight: Font.DemiBold; color: "#f2f2f4"; Layout.fillWidth: true }
+            Label { text: Math.round(100 * memoryMonitor.fraction) + "%"; font.pixelSize: 21; font.weight: Font.Medium; color: "#f2f2f4" }
         }
-        Label { text: memoryMonitor.summary; color: "#b6c9de"; font.pixelSize: 15 }
+        Label { text: memoryMonitor.summary; color: "#bcbcc3"; font.pixelSize: 13 }
         Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            radius: 14
-            color: "#182638"
+            radius: 7
+            color: "#202125"
             Canvas {
                 id: graph
                 anchors.fill: parent
@@ -40,7 +40,7 @@ ApplicationWindow {
                 onPaint: {
                     const c = getContext("2d")
                     c.clearRect(0,0,width,height)
-                    c.strokeStyle = "#314359"
+                    c.strokeStyle = "#34353b"
                     c.lineWidth = 1
                     for (let i=0;i<=4;i++) {
                         c.beginPath()
@@ -52,8 +52,8 @@ ApplicationWindow {
                     c.beginPath()
                     for (let j=0;j<history.length;j++)
                         c.lineTo(x+j*width/59,height*(1-history[j]))
-                    c.lineWidth = 3
-                    c.strokeStyle = "#83dbff"
+                    c.lineWidth = 2
+                    c.strokeStyle = "#7db5ff"
                     c.stroke()
                     c.lineTo(width,height)
                     c.lineTo(x,height)
@@ -65,9 +65,9 @@ ApplicationWindow {
                 }
             }
             Rectangle {
-                width: 10; height: 10; radius: 5; color: "#98e7ff"
-                x: graph.x + graph.width - 5
-                y: graph.y + graph.height * (1-memoryMonitor.fraction) - 5
+                width: 6; height: 6; radius: 3; color: "#7db5ff"
+                x: graph.x + graph.width - 3
+                y: graph.y + graph.height * (1-memoryMonitor.fraction) - 3
             }
         }
         RowLayout {

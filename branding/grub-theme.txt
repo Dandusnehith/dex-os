@@ -19,10 +19,10 @@ message-bg-color: "#101823"
     color = "#91dafa"
 }
 + boot_menu {
-    left = 50%-156
+    left = 50%-205
     top = 50%-45
-    width = 312
-    height = 170
+    width = 410
+    height = 190
     icon_width = 0
     icon_height = 0
     item_height = 32
@@ -34,7 +34,7 @@ message-bg-color: "#101823"
 }
 + label {
     left = 0
-    top = 50%+150
+    top = 50%+165
     width = 100%
     align = "center"
     color = "#a3b5ce"
