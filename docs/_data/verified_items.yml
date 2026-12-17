@@ -1,8 +1,0 @@
-- Signed base media and SHA-256 verification
-- Ten Release packages with executable and metadata checks
-- Fourteen native tests, including ten offscreen application launches
-- BIOS and UEFI boot catalog entries
-- UEFI live desktop boot on QEMU/KVM
-- Installation to a blank 40 GiB virtual disk and password login after ISO removal
-- All ten applications launched in the installed Wayland session
-- Desktop preference and Calendar event retained across reboot

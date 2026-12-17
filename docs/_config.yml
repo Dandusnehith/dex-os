@@ -1,5 +1,6 @@
 title: DEX OS
-description: DEX OS Graphite R2 is a Linux desktop preview with ten native applications for x86-64 UEFI virtual machines.
+description: Explore DEX OS, an open-source Linux desktop with ten native apps. Download the Graphite R2 preview or build Coast from source.
+repo_url: https://github.com/Dandusnehith/dex-os
 url: "https://dandusnehith.github.io"
 baseurl: "/dex-os"
 
@@ -63,11 +64,6 @@ social:
   name: DEX OS
   links:
     - https://github.com/Dandusnehith/dex-os
-
-# Build settings
-sass:
-  sass_dir: _sass
-  style: compressed
 
 # Compression
 compress_html:

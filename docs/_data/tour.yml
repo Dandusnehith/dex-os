@@ -1,0 +1,16 @@
+- title: Desktop
+  image: coast
+  alt: Coast desktop with a compact dock over the blue Strata wallpaper
+  description: The active app’s menus sit at the top. A dot under each dock icon shows what’s running.
+- title: Files
+  image: files
+  alt: Files showing the home folder and Places sidebar
+  description: Keep folders open in tabs, jump to a favorite place or filter the current directory by name.
+- title: Calendar
+  image: calendar
+  alt: Calendar with a month grid beside the daily agenda
+  description: Pick a day to see its agenda alongside the month. Events stay on your device.
+- title: Installer
+  image: install
+  alt: DEX OS Coast installer with language selector and setup stages
+  description: Boot the live desktop first or head straight into the installation wizard.

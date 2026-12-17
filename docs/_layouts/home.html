@@ -1,168 +1,71 @@
-<!DOCTYPE html>
-<html lang="en" class="no-js">
-<head>
-  {% include head.html %}
-</head>
-<body class="home-page">
-  {% include header.html %}
-
-  <main id="main-content" role="main">
-    {% include hero.html %}
-
-    <section class="section section--features" aria-labelledby="features-heading">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="features-heading" class="section-title">Design System</h2>
-          <p class="section-subtitle">Every pixel follows a unified language — no borrowed assets, no inconsistent spacing.</p>
-        </header>
-        <div class="grid grid--6">
-          {% for feature in site.data.design_features %}
-            <article class="feature-card">
-              <div class="feature-icon">{{ feature.icon }}</div>
-              <h3 class="feature-title">{{ feature.title }}</h3>
-              <p class="feature-description">{{ feature.description }}</p>
-            </article>
-          {% endfor %}
-        </div>
+---
+layout: default
+---
+<section class="hero" aria-label="DEX OS introduction">
+  <div class="landscape"></div>
+  <div class="wrap intro">
+    <div>
+      <div class="label"><i></i> Open-source Linux desktop</div>
+      <h1>DEX OS</h1>
+      <p>Ten native apps, a compact dock and a desktop you can try before you install.</p>
+      <div class="buttons">
+        <a href="{{ '/download/' | relative_url }}" class="button">Get DEX OS <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+        <a href="#tour" class="button ghost">Explore Coast <span aria-hidden="true">↓</span></a>
       </div>
-    </section>
-
-    <section class="section section--apps" aria-labelledby="apps-heading">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="apps-heading" class="section-title">First-Party Applications</h2>
-          <p class="section-subtitle">Native C++/Qt 6 applications — no Electron, no web wrappers.</p>
-        </header>
-        <div class="grid grid--3">
-          {% for app in site.data.apps %}
-            <article class="app-card">
-              <div class="app-icon">{{ app.icon }}</div>
-              <h3 class="app-name">{{ app.name }}</h3>
-              <p class="app-description">{{ app.description }}</p>
-            </article>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--verified" aria-labelledby="verified-heading">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="verified-heading" class="section-title">Verified Capabilities</h2>
-          <p class="section-subtitle">Development build 0.2 — see the verification log for individual image results.</p>
-        </header>
-        <ul class="checklist" role="list">
-          {% for item in site.data.verified_items %}
-            <li>{{ item }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section--download" aria-labelledby="download-heading">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="download-heading" class="section-title">Download DEX OS 0.2</h2>
-          <p class="section-subtitle">Development media for UEFI virtual machines.</p>
-        </header>
-        <div class="download-card">
-          <div class="download-info">
-            <h3>DEX OS 0.2 Graphite R2</h3>
-            <ul class="download-meta">
-              <li><strong>Size:</strong> 5.2 GB</li>
-              <li><strong>Architecture:</strong> x86_64 (UEFI only)</li>
-              <li><strong>SHA-256:</strong> Check against the file supplied with your build.</li>
-              <li><strong>Format:</strong> Three parts, one bootable ISO</li>
-            </ul>
-          </div>
-          <div class="download-actions">
-            <a href="{{ '/download/' | relative_url }}" class="btn btn--primary btn--large">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-              Get the image
-            </a>
-            <a href="{{ '/build/' | relative_url }}" class="btn btn--secondary btn--large">Build from Source</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--quickstart" aria-labelledby="quickstart-heading">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="quickstart-heading" class="section-title">Quick Start</h2>
-        </header>
-        <ol class="steps">
-          <li>
-            <span class="step-number">1</span>
-            <div class="step-content">
-              <h3>Download</h3>
-              <p>Follow the <a href="{{ '/download/' | relative_url }}">image and checksum instructions</a>.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-number">2</span>
-            <div class="step-content">
-              <h3>Create VM</h3>
-              <ul>
-                <li>Guest OS: <strong>64-bit Linux</strong></li>
-                <li>Firmware: <strong>UEFI</strong> (Secure Boot: <strong>DISABLED</strong>)</li>
-                <li>4 vCPUs and 4 GiB RAM</li>
-                <li>New blank 40 GiB virtual disk</li>
-                <li>Attach ISO as CD/DVD — <strong>Connect at power on</strong></li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <span class="step-number">3</span>
-            <div class="step-content">
-              <h3>Install</h3>
-              <p>Boot → <strong>"Try or Install DEX OS"</strong> → Desktop shortcut <strong>"Install DEX OS"</strong> → Calamares</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-number">4</span>
-            <div class="step-content">
-              <h3>Boot</h3>
-              <p>Power off → <strong>Disconnect ISO</strong> → Power on → Boots from virtual disk</p>
-            </div>
-          </li>
-        </ol>
-        <div class="step-links">
-          <a href="{{ '/download/' | relative_url }}" class="btn btn--secondary">Full Installation Guide</a>
-          <a href="https://github.com/Dandusnehith/dex-os/blob/main/scripts/live-vm.sh" class="btn btn--secondary">QEMU Launch Script</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--build" aria-labelledby="build-heading">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="build-heading" class="section-title">Build from Source</h2>
-        </header>
-        <div class="code-block">
-          <pre><code class="language-bash"># On Ubuntu 26.04 amd64 (WSL2 or bare metal)
-sudo apt-get update
-sudo apt-get install g++ cmake make dpkg-dev qt6-base-dev qt6-declarative-dev \
-  libkf6kio-dev libkf6parts-dev libkf6archive-dev konsole-kpart fakeroot \
-  qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-window \
-  qml6-module-qtqml-workerscript qml6-module-qtquick-layouts qml6-module-qtquick-templates \
-  librsvg2-bin curl ubuntu-keyring gpgv squashfs-tools xorriso python3 \
-  qemu-system-x86 qemu-system-gui qemu-utils ovmf cpio
-
-bash scripts/build-desktop.sh      # Compile apps, run CTest
-bash scripts/fetch-media.sh        # Download &amp; verify Kubuntu 26.04.1 ISO
-bash scripts/remaster.sh ~/dex-build  # Assemble DEX ISO</code></pre>
-        </div>
-        <p class="build-outputs">
-          <strong>Outputs:</strong>
-          <code>~/dex-build/next/dex-os-0.2-amd64.iso</code> plus SHA-256 checksum and package inventory
-        </p>
-      </div>
-    </section>
-  </main>
-
-  {% include footer.html %}
-
-  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
-</body>
-</html>
+    </div>
+    <div class="hero-meta">
+      <a href="{{ site.repo_url }}/releases/tag/graphite-0.2-r2">0.2 Graphite R2 <span>Release notes ↗</span></a>
+      <a class="art" href="{{ '/assets/images/strata.svg' | relative_url }}" download="DEX-Strata.svg" title="Download the original SVG wallpaper">Strata <span>4K wallpaper ↓</span></a>
+    </div>
+  </div>
+</section>
+<section class="wrap band" id="tour">
+  <div class="label">Desktop tour &nbsp; / &nbsp; Source preview</div>
+  <h2>Inside Coast.</h2>
+  <div class="tour">
+    <div class="choices">
+      {% for shot in site.data.tour %}
+      <a class="choice" href="{{ '/assets/images/' | append: shot.image | append: '.png' | relative_url }}" data-alt="{{ shot.alt }}"{% if forloop.first %} aria-current="true"{% endif %}>
+        <span class="number">0{{ forloop.index }}</span>
+        <span><strong>{{ shot.title }}</strong><span>{{ shot.description }}</span></span>
+      </a>
+      {% endfor %}
+    </div>
+    <figure>
+      <a id="preview" href="{{ '/assets/images/coast.png' | relative_url }}" title="View full-size screenshot">
+        <img src="{{ '/assets/images/coast.png' | relative_url }}" width="1280" height="800" alt="{{ site.data.tour.first.alt }}">
+      </a>
+      <figcaption><span aria-live="polite" id="caption">Desktop</span><span>Coast · QEMU capture ↗</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="apps-strip">
+  <div class="wrap band">
+    <div class="label">Applications</div>
+    <h2>At home in the dock.</h2>
+    <p class="lead">Open a shell, take notes or plan your week. All ten apps are built with C++ and Qt 6.</p>
+    <div class="icons">
+      {% for app in site.data.apps %}
+        {% assign key = app.name | remove: 'DEX ' | downcase %}
+        <a href="{{ '/apps/' | relative_url }}#{{ key }}"><img src="{{ '/assets/icons/' | append: key | append: '.svg' | relative_url }}" width="74" height="74" alt="">{{ app.name | remove: 'DEX ' }}</a>
+      {% endfor %}
+    </div>
+    <a class="more" href="{{ '/apps/' | relative_url }}">Meet the apps →</a>
+  </div>
+</section>
+<section class="wrap band">
+  <div class="label">Start here</div>
+  <h2>Choose your build.</h2>
+  <div class="routes">
+    <article>
+      <h3>Graphite R2</h3>
+      <p>The public 0.2 preview. Download the three image parts and try the desktop in an x86-64 UEFI virtual machine.</p>
+      <a class="button ink" href="{{ '/download/' | relative_url }}">Download Graphite R2 →</a>
+    </article>
+    <article>
+      <h3>Coast</h3>
+      <p>The version shown in the tour. Build it from source for the smaller dock, global menu and separate Try and Install options.</p>
+      <a class="button outline" href="{{ '/build/' | relative_url }}">Build Coast →</a>
+    </article>
+  </div>
+</section>

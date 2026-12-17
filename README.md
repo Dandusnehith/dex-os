@@ -1,15 +1,24 @@
-# DEX OS
+[![DEX OS — Linux desktop](docs/assets/images/og-image.png)](https://dandusnehith.github.io/dex-os/)
 
 DEX OS is a Linux desktop for x86-64 UEFI systems. It combines the DEX Graphite
 desktop, a floating dock, the Strata wallpaper and ten Qt 6 applications with
 the Ubuntu 26.04.1 package archive and Plasma 6 on Wayland.
 
-**0.2 Graphite R2 VM preview** · [Download and verify](https://dandusnehith.github.io/dex-os/download/) ·
+**0.2 Coast installer (source build)** · [Graphite R2 downloads](https://dandusnehith.github.io/dex-os/download/) ·
 [Verification log](TEST_RESULTS.md) · [Known issues](KNOWN_ISSUES.md)
 
-![DEX OS Graphite live desktop in QEMU](docs/assets/images/desktop.png)
+## Explore Coast
+
+| [Desktop tour](https://dandusnehith.github.io/dex-os/#tour) | [Installation guide](INSTALLATION.md) |
+| --- | --- |
+| ![Coast file manager](docs/assets/images/files.png) | ![DEX OS Coast installer](docs/assets/images/install.png) |
 
 ## Build and try it
+
+Coast supports x86-64 CPUs from Intel and AMD. The installer ISO has separate
+**Install DEX OS**, **Try DEX OS** and **safe graphics** options. Installation
+starts with an interactive wizard. The installed GRUB menu remains visible
+for eight seconds, with advanced options for kernel selection and recovery.
 
 Install [the Ubuntu build dependencies](BUILD_INSTRUCTIONS.md), then run:
 

@@ -1,9 +1,5 @@
 ---
 layout: home
 title: DEX OS
-description: Explore DEX OS Graphite R2, a Linux desktop with ten native apps, a floating dock and a graphical installer for UEFI virtual machines.
+description: Tour the Coast desktop, meet ten native apps and download the DEX OS Graphite R2 preview for x86-64 UEFI virtual machines.
 ---
-
-<!-- Hero is included via _includes/hero.html -->
-
-<!-- Features, Apps, Verified, Download, QuickStart, Build sections are included via home layout -->

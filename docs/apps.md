@@ -1,18 +1,20 @@
 ---
-layout: default
 title: Applications
 permalink: /apps/
+description: Meet the ten native Qt applications included with DEX OS and explore their source code.
 ---
-<section class="section container">
-  <h1>DEX applications</h1>
-  <p>Ten native Qt 6 applications built and startup-tested for the next DEX OS image.</p>
-  <div class="grid grid--3">
+<section class="wrap band">
+  <div class="label">The DEX suite</div>
+  <h1>Ten native apps.</h1>
+  <p class="lead">Each app has its own build and Debian package. Select a name to see the code behind it.</p>
+  <div class="catalog">
     {% for app in site.data.apps %}
-      <article class="app-card">
-        <div class="app-icon" aria-hidden="true">{{ app.icon }}</div>
-        <h2 class="app-name">{{ app.name }}</h2>
-        <p class="app-description">{{ app.description }}</p>
-      </article>
+    {% assign key = app.name | remove: 'DEX ' | downcase %}
+    <article id="{{ key }}">
+      <img width="62" height="62" src="{{ '/assets/icons/' | append: key | append: '.svg' | relative_url }}" alt="">
+      <div><h2><a href="{{ site.repo_url }}/tree/main/{{ key }}">{{ app.name }} ↗</a></h2><p>{{ app.description }}</p></div>
+    </article>
     {% endfor %}
   </div>
+  <a class="button ink" href="{{ '/download/' | relative_url }}">Try Graphite R2 →</a>
 </section>
