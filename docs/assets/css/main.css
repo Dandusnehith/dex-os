@@ -52,7 +52,7 @@ nav [aria-current] { position: relative }
 nav [aria-current]::after { position: absolute; content: ""; height: 2px; inset: auto 0 -32px; background: #9dd4ff }
 .actions { gap: 22px }
 .source:hover { color: #a5d3ff }
-#toggle { padding: 10px 4px }
+#toggle { display: none; padding: 10px 4px }
 #toggle span { display: block; margin: 5px 0; height: 2px; width: 22px; background: white }
 .buttons { flex-wrap: wrap; gap: 12px; margin-top: 36px }
 .button { display: inline-flex; justify-content: center; gap: 14px; border: 1px solid transparent; padding: 0 24px; min-height: 53px; font-size: 15px; letter-spacing: -.015em; font-weight: 750; border-radius: 100px; color: var(--night); background: white }
@@ -86,7 +86,7 @@ nav [aria-current]::after { position: absolute; content: ""; height: 2px; inset:
 .number { color: var(--blue); font-size: 13px; padding-top: 4px }
 .choice span span { display: none; font-size: 15px; margin-top: 9px; color: var(--muted) }
 .choice[aria-current] span span { display: block }
-#preview { display: block; cursor: zoom-in }
+#preview { display: grid; align-items: center; aspect-ratio: 16/10; cursor: zoom-in }
 #preview img,.capture { width: 100%; height: auto; border-radius: 13px; box-shadow: 0 22px 44px -22px #10275560, 0 0 0 1px #10213b25 }
 figcaption { font-size: 13px; font-weight: 650; margin-top: 18px; justify-content: space-between; color: var(--muted) }
 .apps-strip { background: #e9eef7 }
@@ -134,6 +134,7 @@ code { overflow-wrap: anywhere }
   .footer-row .brand { width: 100% }
 }
 @media (max-width: 760px) {
+  #toggle { display: block }
   .bar { height: 72px; flex-wrap: wrap }
   .brand { font-size: 18px; gap: 6px }
   .brand svg { width: 30px }
@@ -156,11 +157,11 @@ code { overflow-wrap: anywhere }
   .buttons { margin-top: 27px; gap: 9px }
   .buttons .button { padding: 0 15px; min-height: 46px; gap: 7px; font-size: 14px }
   .tour,.catalog,.routes { grid-template-columns: 1fr; margin-top: 26px; gap: 26px }
-  .choices { display: grid; grid-template-columns: repeat(4,1fr); position: relative; padding-bottom: 70px }
+  .choices { display: flex; justify-content: space-between; position: relative; padding-bottom: 82px }
   .choice { justify-content: center; border-top: 0; border-bottom: 2px solid var(--line) }
   .choice:last-child { border-bottom-width: 2px }
   .choice[aria-current] { border-bottom-color: var(--blue) }
-  .choice strong { font-size: clamp(12px,3.4vw,16px) }
+  .choice strong { font-size: clamp(11px,3.1vw,16px) }
   .choice span span { position: absolute; inset: 57px 0 auto; font-size: 14px; margin: 0; pointer-events: none }
   .number { display: none }
   .icons { margin: 34px 0; column-gap: 6px }

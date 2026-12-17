@@ -12,7 +12,7 @@
 
   {% include footer.html %}
 
-  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
   {% if page.extra_js %}
     {% for js in page.extra_js %}
       <script src="{{ js | relative_url }}"></script>

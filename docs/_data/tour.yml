@@ -10,6 +10,10 @@
   image: calendar
   alt: Calendar with a month grid beside the daily agenda
   description: Pick a day to see its agenda alongside the month. Events stay on your device.
+- title: Terminal
+  image: terminal
+  alt: DEX Terminal with an open shell on the Coast desktop
+  description: Run commands in a shell and open another tab to keep separate tasks in view.
 - title: Installer
   image: install
   alt: DEX OS Coast installer with language selector and setup stages
