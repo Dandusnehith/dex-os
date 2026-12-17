@@ -28,7 +28,8 @@ unsquashfs -cat "$fs" etc/calamares/settings.conf | grep '^branding: dex$'
 unsquashfs -cat "$fs" etc/default/grub.d/99-dex.cfg > "$work/grub-defaults"
 grep -Fx 'GRUB_TIMEOUT_STYLE=menu' "$work/grub-defaults"
 grep -E '^GRUB_TIMEOUT=[1-9][0-9]*$' "$work/grub-defaults"
-for asset in theme.txt mark.png selected_c.png; do
+unsquashfs -cat "$fs" etc/calamares/branding/dex/branding.desc | grep -Fx 'windowExpanding: normal'
+for asset in theme.txt mark.png selected_c.png coast.pf2; do
     unsquashfs -cat "$fs" "usr/share/grub/themes/dex/$asset" | cmp - "boot/grub/dex/$asset"
 done
 unsquashfs -cat "$fs" etc/xdg/autostart/dex-installer.desktop | grep -Fx 'Exec=/usr/lib/dex/start-installer'

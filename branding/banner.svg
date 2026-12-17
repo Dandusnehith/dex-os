@@ -1,10 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360">
-  <rect width="960" height="360" fill="#172332"/>
-  <path d="M0 344C400 366 600 180 960 167v193H0z" fill="#101720"/>
-  <path d="M0 344C400 366 600 180 960 167" fill="none" stroke="#627991"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200">
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".3"><stop stop-color="#101823"/><stop offset="1" stop-color="#23447a"/></linearGradient>
+    <linearGradient id="sea" x2=".6" y2="1"><stop stop-color="#80ddff"/><stop offset=".48" stop-color="#4879ea"/><stop offset="1" stop-color="#142954"/></linearGradient>
+  </defs>
+  <rect width="640" height="200" fill="url(#sky)"/>
+  <path d="M180 200C410 192 421 -62 640 80V200Z" fill="url(#sea)"/>
+  <path d="M275 200C510 182 489 91 640 53V200Z" fill="#141f48"/>
+  <path d="M275 200C510 182 489 91 640 53" fill="none" stroke="#9985f0" stroke-width="8"/>
   <g font-family="DejaVu Sans,sans-serif">
-    <text x="64" y="90" font-size="18" letter-spacing="3" fill="#a4bfdd">DS_DEX_DEV STUDIOS</text>
-    <text x="60" y="202" font-size="84" fill="#edf3f9">DEX OS</text>
-    <text x="64" y="251" font-size="22" fill="#c4d3e3">Coast 0.2   /   x86-64</text>
+    <text x="38" y="104" font-size="54" font-weight="bold" fill="#edf3f9">DEX OS</text>
+    <text x="41" y="139" font-size="18" fill="#c4d3e3">Coast 0.2   /   x86-64</text>
   </g>
 </svg>

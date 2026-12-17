@@ -15,6 +15,12 @@ grub=$root/usr/share/grub/themes/dex
 install -d "$grub" "$root/etc/default/grub.d"
 install -m644 "$assets/grub-defaults.cfg" "$root/etc/default/grub.d/99-dex.cfg"
 install -m644 "$assets/grub-theme.txt" "$grub/theme.txt"
+guest=(chroot "$root")
+if [[ -n ${FAKEROOTKEY:-} ]]; then
+    guest=(env -u LD_PRELOAD unshare -Ur chroot "$root")
+fi
+"${guest[@]}" grub-mkfont -s 18 -r 0x20-0xff -o /usr/share/grub/themes/dex/coast.pf2 \
+    /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
 rsvg-convert -w 88 -h 88 "$repo/design/dex.svg" -o "$grub/mark.png"
 echo '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#254773"/></svg>' |
     rsvg-convert -o "$grub/selected_c.png"
@@ -52,7 +58,7 @@ brand=$root/etc/calamares/branding/dex
 install -d "$brand"
 install -m644 "$assets"/{branding.desc,show.qml} "$brand/"
 rsvg-convert "$assets/banner.svg" -o "$brand/banner.png"
-rsvg-convert -w 128 -h 128 "$repo/design/dex.svg" -o "$brand/mark.png"
+rsvg-convert -w 72 -h 72 "$repo/design/dex.svg" -o "$brand/mark.png"
 sed -i 's/^branding: kubuntu$/branding: dex/' "$root/etc/calamares/settings.conf"
 grep -qx 'branding: dex' "$root/etc/calamares/settings.conf"
 sed -i '/^show.*Url:/d;s/requiredStorage:.*/requiredStorage: 25/;s/requiredRam:.*/requiredRam: 3/' "$root/etc/calamares/modules/welcome.conf"
@@ -75,7 +81,7 @@ install -d "$skel" "$root/etc/sddm.conf.d"
 cat > "$skel/kdeglobals" <<'EOF'
 [KDE]
 LookAndFeelPackage=studio.dsdex.desktop
-AnimationDurationFactor=0.8
+AnimationDurationFactor=0.65
 [General]
 ColorScheme=DexGraphite
 [Icons]
@@ -94,6 +100,10 @@ ButtonsOnLeft=XIA
 ButtonsOnRight=
 BorderSizeAuto=false
 BorderSize=None
+[Plugins]
+blurEnabled=false
+contrastEnabled=false
+wobblywindowsEnabled=false
 EOF
 printf '[Greeter][Wallpaper][org.kde.image][General]\nImage=file:///usr/share/wallpapers/DexStrata/contents/images/3840x2160.png\n' > "$skel/kscreenlockerrc"
 # Keep the package registered, but move the automatic welcome plugin out of
@@ -122,10 +132,14 @@ install -d "$target"
 cp "$root$themes/spinner/"*.png "$target/"
 sed -e '/^Name\[/d' -e 's/^Name=Spinner/Name=DEX OS/' \
     -e "s|^ImageDir=.*|ImageDir=$themes/dex|" \
-    -e 's/WatermarkVerticalAlignment=.96/WatermarkVerticalAlignment=.43/' \
+    -e 's/^WatermarkVerticalAlignment=.*/WatermarkVerticalAlignment=.5/;s/^VerticalAlignment=.*/VerticalAlignment=.62/' \
+    -e 's/^Transition=.*/Transition=cross-fade/;s/^TransitionDuration=.*/TransitionDuration=0.25/' \
     -e 's/0x000000/0x101823/g;s/0xffffff/0x85baff/' \
     "$root$themes/spinner/spinner.plymouth" > "$target/dex.plymouth"
-rsvg-convert -w 108 -h 108 "$repo/design/dex.svg" -o "$target/watermark.png"
+rsvg-convert -w 96 -h 96 "$repo/design/dex.svg" -o "$target/watermark.png"
+# Animate only a tiny strip while the kernel loads. Keep the two-step
+# plugin's password, update and recovery screens.
+python3 "$repo/scripts/boot-pulse.py" "$target"
 update-alternatives --root "$root" --install "$themes/default.plymouth" default.plymouth "$themes/dex/dex.plymouth" 400
 update-alternatives --root "$root" --set default.plymouth "$themes/dex/dex.plymouth"
 sed -e 's/^Name=.*/Name=DEX OS Text/' -e 's/^title=.*/title=DEX OS/' \

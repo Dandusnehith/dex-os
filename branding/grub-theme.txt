@@ -15,10 +15,13 @@ message-bg-color: "#101823"
     top = 50%-90
     width = 100%
     align = "center"
-    text = "D E X   O S"
+    font = "DejaVu Sans Regular 18"
+    text = "DEX OS   /   Coast"
     color = "#91dafa"
 }
 + boot_menu {
+    item_font = "DejaVu Sans Regular 18"
+    selected_item_font = "DejaVu Sans Regular 18"
     left = 50%-205
     top = 50%-45
     width = 410
@@ -26,7 +29,7 @@ message-bg-color: "#101823"
     icon_width = 0
     icon_height = 0
     item_height = 32
-    item_padding = 2
+    item_padding = 3
     item_spacing = 3
     item_color = "#a3b5ce"
     selected_item_color = "#ffffff"
@@ -34,17 +37,18 @@ message-bg-color: "#101823"
 }
 + label {
     left = 0
-    top = 50%+165
+    top = 50%+170
+    font = "DejaVu Sans Regular 18"
     width = 100%
     align = "center"
     color = "#a3b5ce"
-    text = "Arrow keys to choose   /   Enter to start"
+    text = "Arrow keys to choose     ·     Enter to start"
 }
 + progress_bar {
     id = "__timeout__"
-    left = 0
-    top = 100%-4
-    width = 100%
+    left = 50%-90
+    top = 50%+211
+    width = 180
     height = 4
     show_text = false
     fg_color = "#83cff7"

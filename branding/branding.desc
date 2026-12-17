@@ -1,6 +1,8 @@
 ---
 componentName: dex
-windowExpanding: fullscreen
+windowExpanding: normal
+windowSize: 960px,600px
+windowPlacement: center
 strings:
     productName: DEX OS
     shortProductName: DEX OS
@@ -18,4 +20,4 @@ slideshowAPI: 1
 style:
     SidebarBackground: "#172332"
     SidebarText: "#dae4f0"
-    SidebarTextCurrent: "#85baff"
+    SidebarTextCurrent: "#184875"
